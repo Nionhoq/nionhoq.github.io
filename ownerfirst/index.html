@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-season="winter">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -32,6 +32,50 @@
       --green:#22c55e; --green-bright:#4ade80;
     }
   }
+  /* ——— Zen forest · Shiki (四季) — seasonal palette ———
+     The season is set from the calendar on load (Toronto date).
+     Colours cross-fade slowly; nothing flashes. The bird palette is untouched. */
+  :root{ --forest-1:#c8d2ce; --forest-2:#7d9a94; --forest-3:#2f4a4a; --particle:#eef3f2; --mist:rgba(255,255,255,.55); --season-serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif; transition:none }
+  body, .sec, header.nav, .tier-tab, .pcard, .entry, .compare-card, details, footer{ transition:background-color 1.1s ease, border-color 1.1s ease, color .6s ease }
+  html[data-season="spring"]{ --bg:#fdf7f1; --bg2:#f7ece4; --surface:#fffcf8; --surface2:#f6e9dd; --terra:#a94f63; --terra-bright:#c46a7d; --terra-soft:rgba(169,79,99,.10); --green:#5f7f52; --green-bright:#7da873; --green-soft:rgba(95,127,82,.13); --forest-1:#eec2c9; --forest-2:#9ab59a; --forest-3:#49684a; --particle:#e9aeb9; --mist:rgba(255,246,240,.6) }
+  html[data-season="summer"]{ --bg:#f4f6ec; --bg2:#e9eee0; --surface:#fdfff8; --surface2:#e8edda; --terra:#206144; --terra-bright:#2c7f57; --terra-soft:rgba(32,97,68,.10); --green:#2f7a3e; --green-bright:#4caf68; --green-soft:rgba(47,122,62,.13); --forest-1:#b9d1a8; --forest-2:#6f9a6a; --forest-3:#234d2e; --particle:#8fbc7a; --mist:rgba(244,248,232,.55) }
+  html[data-season="autumn"]{ --bg:#faf3e7; --bg2:#f3e7d3; --surface:#fffaf0; --surface2:#f1e3cb; --terra:#b45309; --terra-bright:#d97706; --terra-soft:rgba(180,83,9,.11); --green:#6b7c3f; --green-bright:#8a9d52; --green-soft:rgba(107,124,63,.13); --forest-1:#e3b07a; --forest-2:#b7793f; --forest-3:#5c3d24; --particle:#d98a3d; --mist:rgba(255,246,230,.55) }
+  html[data-season="winter"]{ --bg:#eef1ef; --bg2:#e3e9e7; --surface:#fbfcfb; --surface2:#e6ebe9; --terra:#365e63; --terra-bright:#4b7d84; --terra-soft:rgba(54,94,99,.10); --green:#3d6b5a; --green-bright:#5a9a84; --green-soft:rgba(61,107,90,.12); --forest-1:#c3d2d4; --forest-2:#76908f; --forest-3:#243f42; --particle:#ffffff; --mist:rgba(255,255,255,.65) }
+  @media (prefers-color-scheme: dark){
+    html[data-season="spring"]{ --bg:#1b1517; --bg2:#221a1d; --surface:#282025; --surface2:#33292e; --terra:#d98a9a; --terra-bright:#e8a3b2; --forest-1:#6b4a52; --forest-2:#5d7a5e; --forest-3:#c9d6c2; --particle:#e9aeb9; --mist:rgba(40,28,32,.5) }
+    html[data-season="summer"]{ --bg:#121a13; --bg2:#18231a; --surface:#1e2b20; --surface2:#273828; --terra:#6fc79a; --terra-bright:#8adcb2; --forest-1:#3d5c3a; --forest-2:#527a4e; --forest-3:#cfe3c2; --particle:#a8d49a; --mist:rgba(24,36,24,.5) }
+    html[data-season="autumn"]{ --bg:#1c1510; --bg2:#251c14; --surface:#2b2118; --surface2:#382b1f; --terra:#e89a4a; --terra-bright:#f5b26a; --forest-1:#7a5228; --forest-2:#96683a; --forest-3:#ecd9b8; --particle:#e8a85a; --mist:rgba(44,32,20,.5) }
+    html[data-season="winter"]{ --bg:#11181a; --bg2:#172124; --surface:#1f2a2d; --surface2:#28373a; --terra:#8fc0c7; --terra-bright:#aed6db; --forest-1:#3a4f52; --forest-2:#5d7a7c; --forest-3:#dcebea; --particle:#ffffff; --mist:rgba(24,36,38,.55) }
+  }
+  /* Fixed zen layer — frames the page, never covers reading */
+  .zen{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .zen::before{content:"";position:absolute;inset:0;background:radial-gradient(1100px 520px at 82% -8%, var(--mist), transparent 62%),linear-gradient(180deg,transparent 55%,color-mix(in srgb,var(--forest-2) 10%,transparent))}
+  .zen-kanji{position:absolute;top:11rem;right:max(.4rem,calc((100vw - 1180px)/2 - 1.2rem));font-family:var(--season-serif);font-size:5.2rem;line-height:1;color:var(--forest-3);opacity:.07;writing-mode:vertical-rl;letter-spacing:.35em;user-select:none}
+  .zen-forest{position:absolute;left:0;right:0;bottom:0;width:100%;height:min(34vh,300px);min-height:170px}
+  .zen-forest .f1{fill:var(--forest-1)} .zen-forest .f2{fill:var(--forest-2)} .zen-forest .f3{fill:var(--forest-3)}
+  .zen-forest--far{opacity:.38} .zen-forest--near{opacity:.20;height:min(26vh,220px)}
+  #seasonParticles{position:absolute;inset:0}
+  .particle{position:absolute;top:-4vh;border-radius:62% 38% 60% 40%/55% 45% 55% 45%;background:var(--particle);opacity:0;animation:zenFall linear infinite;will-change:transform,opacity}
+  .particle.is-snow{border-radius:50%;box-shadow:0 0 6px rgba(255,255,255,.7)}
+  html[data-season="spring"] .particle{border-radius:80% 6px 80% 6px}
+  html[data-season="autumn"] .particle{border-radius:90% 8px 90% 8px}
+  html[data-season="summer"] .particle{border-radius:50% 50% 50% 50%/62% 62% 38% 38%}
+  @keyframes zenFall{0%{transform:translate3d(0,-4vh,0) rotate(0deg);opacity:0}8%{opacity:.75}50%{transform:translate3d(var(--sway,2.2rem),52vh,0) rotate(190deg)}92%{opacity:.6}100%{transform:translate3d(calc(var(--sway,2.2rem) * -.6),106vh,0) rotate(360deg);opacity:0}}
+  main,footer{position:relative;z-index:1}
+  /* Season bar — quiet, in the hero */
+  .season-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.4rem;justify-content:space-between;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.85rem .1rem;margin-bottom:2.6rem}
+  .season-now{display:flex;align-items:baseline;gap:.75rem;min-width:0}
+  .season-now .kanji{font-family:var(--season-serif);font-size:1.9rem;line-height:1;color:var(--terra);transform:translateY(.28rem)}
+  .season-now .s-name{font-family:var(--display);font-weight:900;font-size:1.02rem;letter-spacing:-.01em;white-space:nowrap}
+  .season-now .s-desc{font-size:.9rem;color:var(--ink3)}
+  @media(max-width:640px){.season-now .s-desc{display:none} .season-switch{flex-wrap:wrap} .season-switch>span{display:none} .season-btn{padding:.38rem .55rem;font-size:.68rem}}
+  .season-switch{display:flex;gap:.35rem;align-items:center}
+  .season-switch span{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-right:.35rem}
+  .season-btn{appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink2);font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;padding:.42rem .7rem;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:.42rem;min-height:2.25rem}
+  .season-btn i{width:9px;height:9px;border-radius:50%;display:block;flex:none}
+  .season-btn[data-s="spring"] i{background:#d98a9a}.season-btn[data-s="summer"] i{background:#3d8a57}.season-btn[data-s="autumn"] i{background:#d97706}.season-btn[data-s="winter"] i{background:#7fa8ad}
+  .season-btn[aria-pressed="true"]{border-color:var(--terra);color:var(--ink);background:var(--terra-soft);font-weight:600}
+  @media (prefers-reduced-motion: reduce){.particle{display:none} .zen-forest--near{display:none}}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;overflow-x:clip}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -288,6 +332,27 @@
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
+<!-- Zen forest — Shiki: a quiet Japanese forest that follows the season -->
+<div class="zen" aria-hidden="true">
+  <div class="zen-kanji" id="zenKanji">冬の森</div>
+  <div id="seasonParticles"></div>
+  <svg class="zen-forest zen-forest--far" viewBox="0 0 1440 340" preserveAspectRatio="none" focusable="false">
+    <path class="f1" d="M0 218 C180 176 340 196 560 178 C820 157 980 188 1180 168 C1300 156 1380 166 1440 158 L1440 340 L0 340 Z"/>
+    <path class="f2" d="M0 262 C220 226 460 250 720 236 C980 222 1180 248 1440 228 L1440 340 L0 340 Z"/>
+    <g class="f2" opacity=".8"><path d="M118 262 l16-42 10 22 12-30 14 50z M292 250 l14-36 9 19 11-26 12 43z M1152 242 l15-40 10 21 12-28 13 47z M1308 252 l13-34 8 18 10-24 11 40z"/></g>
+  </svg>
+  <svg class="zen-forest zen-forest--near" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" focusable="false">
+    <path class="f3" d="M0 218 C260 192 520 210 820 198 C1080 188 1260 204 1440 192 L1440 260 L0 260 Z"/>
+    <g class="f3">
+      <!-- pine, left grove -->
+      <g transform="translate(64 206)"><rect x="-3" y="-6" width="6" height="26"/><path d="M0-118 L30-62 L15-62 L36-28 L13-28 L30 4 L-30 4 L-13-28 L-36-28 L-15-62 L-30-62 Z"/></g>
+      <g transform="translate(138 214) scale(.72)"><rect x="-3" y="-6" width="6" height="26"/><path d="M0-118 L30-62 L15-62 L36-28 L13-28 L30 4 L-30 4 L-13-28 L-36-28 L-15-62 L-30-62 Z"/></g>
+      <!-- bamboo, right grove -->
+      <g><rect x="1332" y="58" width="7" height="152"/><rect x="1358" y="82" width="5" height="128"/><rect x="1310" y="96" width="5" height="114"/><path d="M1335 78 q-34-16-52-4 q26 14 52 4 M1339 104 q30-20 52-12 q-22 18-52 12 M1312 118 q-28-12-44-2 q20 12 44 2"/></g>
+      <g transform="translate(1246 210) scale(.85)"><rect x="-3" y="-6" width="6" height="26"/><path d="M0-118 L30-62 L15-62 L36-28 L13-28 L30 4 L-30 4 L-13-28 L-36-28 L-15-62 L-30-62 Z"/></g>
+    </g>
+  </svg>
+</div>
 <header class="nav" id="topnav">
   <div class="nav-in">
     <a class="wordmark" href="#top" aria-label="OwnerFirst — back to top"><svg class="hb-logo" viewBox="-90 -90 948 934" aria-hidden="true" focusable="false"><g transform="translate(-70 -82)"><g class="hb-wings"><path class="hb-p1" d="M70 316 C190 296 330 352 432 452 L424 500 C300 478 160 410 70 316 Z"/><path class="hb-p2" d="M163 183 C290 222 392 318 440 452 L428 472 C330 410 230 320 163 183 Z"/><path class="hb-p3" d="M310 82 C420 172 494 288 496 392 L440 454 C382 356 316 232 310 82 Z"/></g><path class="hb-body" d="M496 392 C540 361 594 355 630 368 L658 382 C645 472 585 598 468 672 L410 836 L372 772 L280 810 C314 736 352 690 370 640 C388 560 410 495 440 454 Z"/><path class="hb-beak" d="M646 300 L838 242 L658 344 Z"/><path class="hb-eye" fill-rule="evenodd" d="M577 318 A45 45 0 1 0 667 318 A45 45 0 1 0 577 318 Z M621 316 A9.5 9.5 0 1 0 640 316 A9.5 9.5 0 1 0 621 316 Z"/></g></svg>Owner<em>First</em></a>
@@ -311,6 +376,17 @@
 <main id="top">
   <!-- HERO -->
   <section class="hero">
+    <div class="wrap">
+      <div class="season-bar rv" role="group" aria-label="Season — the forest changes with the time of year">
+        <div class="season-now"><span class="kanji" id="seasonKanji" aria-hidden="true">冬</span><span class="s-name" id="seasonName">Winter</span><span class="s-desc" id="seasonDesc">Pine &amp; snow — quiet, clear, enduring</span></div>
+        <div class="season-switch"><span>Shiki · Four seasons</span>
+          <button class="season-btn" type="button" data-s="spring" aria-pressed="false"><i></i>Spring</button>
+          <button class="season-btn" type="button" data-s="summer" aria-pressed="false"><i></i>Summer</button>
+          <button class="season-btn" type="button" data-s="autumn" aria-pressed="false"><i></i>Autumn</button>
+          <button class="season-btn" type="button" data-s="winter" aria-pressed="true"><i></i>Winter</button>
+        </div>
+      </div>
+    </div>
     <div class="wrap hero-grid">
       <div>
         <p class="kicker rv">OwnerFirst — marketing + automation for very small businesses</p>
@@ -613,6 +689,44 @@
   var FORM_ENDPOINT = "https://ownerfirst.ca/api/audit";
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* ——— Shiki: zen forest follows the season ——— */
+  var SEASONS = {
+    spring:{kanji:"\u6625", name:"Spring", desc:"Sakura & young leaves \u2014 a soft beginning", zen:"\u6625\u306e\u68ee", count:16, snow:false},
+    summer:{kanji:"\u590f", name:"Summer", desc:"Deep pine & bamboo \u2014 full, calm shade", zen:"\u590f\u306e\u68ee", count:12, snow:false},
+    autumn:{kanji:"\u79cb", name:"Autumn", desc:"Maple & amber \u2014 letting go, beautifully", zen:"\u79cb\u306e\u68ee", count:16, snow:false},
+    winter:{kanji:"\u51ac", name:"Winter", desc:"Pine & snow \u2014 quiet, clear, enduring", zen:"\u51ac\u306e\u68ee", count:20, snow:true}
+  };
+  function seasonFromDate(d){ var m=d.getMonth(); if(m>=2&&m<=4) return "spring"; if(m>=5&&m<=7) return "summer"; if(m>=8&&m<=10) return "autumn"; return "winter"; }
+  var seasonBtns = document.querySelectorAll(".season-btn");
+  var sKanji=document.getElementById("seasonKanji"), sName=document.getElementById("seasonName"), sDesc=document.getElementById("seasonDesc"), zenKanji=document.getElementById("zenKanji"), particleBox=document.getElementById("seasonParticles");
+  function makeParticles(key){
+    if(!particleBox) return; particleBox.innerHTML="";
+    if(reduced) return;
+    var cfg=SEASONS[key]; if(!cfg) return;
+    for(var i=0;i<cfg.count;i++){
+      var p=document.createElement("span"); p.className="particle"+(cfg.snow?" is-snow":"");
+      var size=cfg.snow?(3+Math.random()*4):(7+Math.random()*7);
+      p.style.width=size.toFixed(1)+"px"; p.style.height=(cfg.snow?size:size*0.72).toFixed(1)+"px";
+      p.style.left=(Math.random()*100).toFixed(2)+"%";
+      p.style.setProperty("--sway", ((Math.random()*5-2.5).toFixed(2))+"rem");
+      p.style.animationDuration=(cfg.snow?(11+Math.random()*10):(9+Math.random()*9)).toFixed(1)+"s";
+      p.style.animationDelay=(-Math.random()*16).toFixed(1)+"s";
+      particleBox.appendChild(p);
+    }
+  }
+  function setSeason(key){
+    if(!SEASONS[key]) key="winter";
+    document.documentElement.setAttribute("data-season", key);
+    var cfg=SEASONS[key];
+    if(sKanji) sKanji.textContent=cfg.kanji;
+    if(sName) sName.textContent=cfg.name;
+    if(sDesc) sDesc.textContent=cfg.desc;
+    if(zenKanji) zenKanji.textContent=cfg.zen;
+    seasonBtns.forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-s")===key?"true":"false"); });
+    makeParticles(key);
+  }
+  seasonBtns.forEach(function(b){ b.addEventListener("click", function(){ setSeason(b.getAttribute("data-s")); }); });
+  setSeason(seasonFromDate(new Date()));
   var nav = document.getElementById("topnav"), prog = document.getElementById("progress");
   /* Flying hummingbird — scroll progress drives its flight path down the page */
   var bird = document.getElementById("hummingbird");
