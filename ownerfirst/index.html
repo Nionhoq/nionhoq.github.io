@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="OwnerFirst is marketing + automation managed for very small businesses. Get found, get chosen, and get every lead followed up — without running software yourself. Start with a free audit." />
-<link rel="icon" href="data:," />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDEwMDAiIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjEwMDAiPjx0aXRsZT5vd25lcmZpcnN0LWZhdmljb248L3RpdGxlPjxyZWN0IHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjEwMDAiIHJ4PSIyMjAiIGZpbGw9IiMwRjNCNDAiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjIuNjQyIDExNi4zOTgpIHNjYWxlKDAuODQ4ODEpIj48cGF0aCBkPSJNNzAgMzE2IEMxOTAgMjk2IDMzMCAzNTIgNDMyIDQ1MiBMNDI0IDUwMCBDMzAwIDQ3OCAxNjAgNDEwIDcwIDMxNiBaIiBmaWxsPSIjRjNFQkREIi8+PHBhdGggZD0iTTE2MyAxODMgQzI5MCAyMjIgMzkyIDMxOCA0NDAgNDUyIEw0MjggNDcyIEMzMzAgNDEwIDIzMCAzMjAgMTYzIDE4MyBaIiBmaWxsPSIjRjNFQkREIi8+PHBhdGggZD0iTTMxMCA4MiBDNDIwIDE3MiA0OTQgMjg4IDQ5NiAzOTIgTDQ0MCA0NTQgQzM4MiAzNTYgMzE2IDIzMiAzMTAgODIgWiIgZmlsbD0iI0YzRUJERCIvPjxwYXRoIGQ9Ik00OTYgMzkyIEM1NDAgMzYxIDU5NCAzNTUgNjMwIDM2OCBMNjU4IDM4MiBDNjQ1IDQ3MiA1ODUgNTk4IDQ2OCA2NzIgTDQxMCA4MzYgTDM3MiA3NzIgTDI4MCA4MTAgQzMxNCA3MzYgMzUyIDY5MCAzNzAgNjQwIEMzODggNTYwIDQxMCA0OTUgNDQwIDQ1NCBaIiBmaWxsPSIjRjNFQkREIi8+PHBhdGggZD0iTTY0NiAzMDAgTDgzOCAyNDIgTDY1OCAzNDQgWiIgZmlsbD0iI0YzRUJERCIvPjxwYXRoIGQ9Ik01NzcgMzE4IEE0NSA0NSAwIDEgMCA2NjcgMzE4IEE0NSA0NSAwIDEgMCA1NzcgMzE4IFogTTYyMSAzMTYgQTkuNSA5LjUgMCAxIDAgNjQwIDMxNiBBOS41IDkuNSAwIDEgMCA2MjEgMzE2IFoiIGZpbGw9IiNGM0VCREQiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPjwvZz48L3N2Zz4=" />
 <title>OwnerFirst — Marketing &amp; automation, managed for small businesses</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,7 +46,35 @@
   header.nav.scrolled{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom-color:var(--line)}
   .nav-in{max-width:1180px;margin:0 auto;padding:.7rem 1.25rem;display:flex;align-items:center;gap:1rem}
   .wordmark{font-family:var(--display);font-weight:900;font-size:1.3rem;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:.55rem}
-  .wordmark .ringdot{width:14px;height:14px;border-radius:50%;border:3.5px solid var(--terra);flex:none}
+  /* Petals Hummingbird — OwnerFirst brand mark (Brand Guidelines v0.1, option 5) */
+  .hb-p1{fill:#2A7A7C;opacity:.45}
+  .hb-p2{fill:#2A7A7C;opacity:.75}
+  .hb-p3,.hb-body,.hb-beak,.hb-eye{fill:#0F3B40}
+  @media (prefers-color-scheme: dark){
+    .hb-p1{fill:#F3EBDD;opacity:.4}
+    .hb-p2{fill:#F3EBDD;opacity:.62}
+    .hb-p3,.hb-body,.hb-beak,.hb-eye{fill:#F3EBDD}
+  }
+  .wordmark .hb-logo{width:42px;height:41px;flex:none;overflow:visible}
+  footer .wordmark .hb-logo{width:36px;height:35px}
+  .wordmark .hb-wings{transform-box:fill-box;transform-origin:88% 92%}
+  .wordmark:hover .hb-wings{animation:hbLogoFlap .16s ease-in-out infinite alternate}
+  @keyframes hbLogoFlap{from{transform:rotate(7deg)}to{transform:rotate(-24deg)}}
+  /* Flying hummingbird — flaps and travels as you scroll */
+  #hummingbird{position:fixed;top:0;left:0;width:88px;height:87px;z-index:45;pointer-events:none;will-change:transform;filter:drop-shadow(0 10px 14px rgba(15,59,64,.28))}
+  #hummingbird .hb-flip{transition:transform .45s ease}
+  #hummingbird svg{display:block;width:100%;height:100%;overflow:visible}
+  #hummingbird .hb-bob{transform-box:fill-box;transform-origin:50% 50%;animation:hbBob 1.5s ease-in-out infinite alternate}
+  @keyframes hbBob{from{transform:translateY(-7px) rotate(-1.5deg)}to{transform:translateY(7px) rotate(1.5deg)}}
+  #hummingbird .hb-wing{transform-box:fill-box}
+  #hummingbird .hb-w1{transform-origin:100% 76%;animation:hbFlap1 .17s ease-in-out infinite alternate}
+  #hummingbird .hb-w2{transform-origin:100% 93%;animation:hbFlap2 .15s ease-in-out infinite alternate;animation-delay:-.05s}
+  #hummingbird .hb-w3{transform-origin:70% 100%;animation:hbFlap3 .19s ease-in-out infinite alternate;animation-delay:-.09s}
+  @keyframes hbFlap1{from{transform:rotate(10deg)}to{transform:rotate(-26deg)}}
+  @keyframes hbFlap2{from{transform:rotate(14deg)}to{transform:rotate(-32deg)}}
+  @keyframes hbFlap3{from{transform:rotate(8deg)}to{transform:rotate(-22deg)}}
+  @media(max-width:760px){#hummingbird{width:62px;height:61px}}
+  @media (prefers-reduced-motion: reduce){#hummingbird{display:none}}
   .wordmark em{font-style:normal;color:var(--terra)}
   nav.links{margin-left:auto;display:flex;gap:.25rem;align-items:center}
   nav.links a{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--ink2);padding:.55rem .8rem;border-radius:10px;min-height:2.75rem;display:inline-flex;align-items:center}
@@ -262,7 +290,7 @@
 <div id="progress" aria-hidden="true"></div>
 <header class="nav" id="topnav">
   <div class="nav-in">
-    <a class="wordmark" href="#top"><span class="ringdot" aria-hidden="true"></span>Owner<em>First</em></a>
+    <a class="wordmark" href="#top" aria-label="OwnerFirst — back to top"><svg class="hb-logo" viewBox="-90 -90 948 934" aria-hidden="true" focusable="false"><g transform="translate(-70 -82)"><g class="hb-wings"><path class="hb-p1" d="M70 316 C190 296 330 352 432 452 L424 500 C300 478 160 410 70 316 Z"/><path class="hb-p2" d="M163 183 C290 222 392 318 440 452 L428 472 C330 410 230 320 163 183 Z"/><path class="hb-p3" d="M310 82 C420 172 494 288 496 392 L440 454 C382 356 316 232 310 82 Z"/></g><path class="hb-body" d="M496 392 C540 361 594 355 630 368 L658 382 C645 472 585 598 468 672 L410 836 L372 772 L280 810 C314 736 352 690 370 640 C388 560 410 495 440 454 Z"/><path class="hb-beak" d="M646 300 L838 242 L658 344 Z"/><path class="hb-eye" fill-rule="evenodd" d="M577 318 A45 45 0 1 0 667 318 A45 45 0 1 0 577 318 Z M621 316 A9.5 9.5 0 1 0 640 316 A9.5 9.5 0 1 0 621 316 Z"/></g></svg>Owner<em>First</em></a>
     <nav class="links" aria-label="Main">
       <a href="#problems">The problem</a>
       <a href="#offer">Offer &amp; pricing</a>
@@ -272,6 +300,13 @@
     </nav>
   </div>
 </header>
+
+<!-- Flying Petals Hummingbird — flaps its wings and travels down the page as you scroll -->
+<div id="hummingbird" aria-hidden="true">
+  <div class="hb-flip">
+    <svg viewBox="-90 -90 948 934" focusable="false"><g transform="translate(-70 -82)"><g class="hb-bob"><g class="hb-wing hb-w1"><path class="hb-p1" d="M70 316 C190 296 330 352 432 452 L424 500 C300 478 160 410 70 316 Z"/></g><g class="hb-wing hb-w2"><path class="hb-p2" d="M163 183 C290 222 392 318 440 452 L428 472 C330 410 230 320 163 183 Z"/></g><g class="hb-wing hb-w3"><path class="hb-p3" d="M310 82 C420 172 494 288 496 392 L440 454 C382 356 316 232 310 82 Z"/></g><path class="hb-body" d="M496 392 C540 361 594 355 630 368 L658 382 C645 472 585 598 468 672 L410 836 L372 772 L280 810 C314 736 352 690 370 640 C388 560 410 495 440 454 Z"/><path class="hb-beak" d="M646 300 L838 242 L658 344 Z"/><path class="hb-eye" fill-rule="evenodd" d="M577 318 A45 45 0 1 0 667 318 A45 45 0 1 0 577 318 Z M621 316 A9.5 9.5 0 1 0 640 316 A9.5 9.5 0 1 0 621 316 Z"/></g></g></svg>
+  </div>
+</div>
 
 <main id="top">
   <!-- HERO -->
@@ -565,7 +600,7 @@
 </main>
 
 <footer><div class="wrap foot">
-  <a class="wordmark" href="#top" style="font-size:1.1rem"><span class="ringdot"></span>Owner<em>First</em></a>
+  <a class="wordmark" href="#top" style="font-size:1.1rem" aria-label="OwnerFirst — back to top"><svg class="hb-logo" viewBox="-90 -90 948 934" aria-hidden="true" focusable="false"><g transform="translate(-70 -82)"><g class="hb-wings"><path class="hb-p1" d="M70 316 C190 296 330 352 432 452 L424 500 C300 478 160 410 70 316 Z"/><path class="hb-p2" d="M163 183 C290 222 392 318 440 452 L428 472 C330 410 230 320 163 183 Z"/><path class="hb-p3" d="M310 82 C420 172 494 288 496 392 L440 454 C382 356 316 232 310 82 Z"/></g><path class="hb-body" d="M496 392 C540 361 594 355 630 368 L658 382 C645 472 585 598 468 672 L410 836 L372 772 L280 810 C314 736 352 690 370 640 C388 560 410 495 440 454 Z"/><path class="hb-beak" d="M646 300 L838 242 L658 344 Z"/><path class="hb-eye" fill-rule="evenodd" d="M577 318 A45 45 0 1 0 667 318 A45 45 0 1 0 577 318 Z M621 316 A9.5 9.5 0 1 0 640 316 A9.5 9.5 0 1 0 621 316 Z"/></g></svg>Owner<em>First</em></a>
   <span>Marketing + automation, managed for very small businesses</span>
   <span><a href="#privacy">Privacy Policy</a> · <a href="mailto:hello@ownerfirst.ca">hello@ownerfirst.ca</a></span>
   <span class="mono">ownerfirst.ca</span>
@@ -579,8 +614,29 @@
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var nav = document.getElementById("topnav"), prog = document.getElementById("progress");
-  function onScroll(){ var y=window.scrollY||0; nav.classList.toggle("scrolled", y>24); var h=document.documentElement.scrollHeight-window.innerHeight; prog.style.transform="scaleX("+(h>0?y/h:0)+")"; }
-  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  /* Flying hummingbird — scroll progress drives its flight path down the page */
+  var bird = document.getElementById("hummingbird");
+  var birdFlip = bird ? bird.querySelector(".hb-flip") : null;
+  var birdSide = 1;
+  function placeBird(){
+    if(!bird || reduced) return;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h>0 ? (window.scrollY||0)/h : 0;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var w = bird.offsetWidth || 88;
+    var weave = Math.sin(p*Math.PI*4);
+    var x = vw*0.76 + weave*vw*0.20 - w/2;
+    x = Math.max(6, Math.min(x, vw - w - 6));
+    var y = vh*0.15 + p*vh*0.55;
+    var tilt = weave*9;
+    bird.style.transform = "translate3d("+x.toFixed(1)+"px,"+y.toFixed(1)+"px,0) rotate("+tilt.toFixed(1)+"deg)";
+    var dir = Math.cos(p*Math.PI*4) >= 0 ? 1 : -1;
+    if(dir !== birdSide){ birdSide = dir; if(birdFlip) birdFlip.style.transform = "scaleX("+dir+")"; }
+  }
+  function onScroll(){ var y=window.scrollY||0; nav.classList.toggle("scrolled", y>24); var h=document.documentElement.scrollHeight-window.innerHeight; prog.style.transform="scaleX("+(h>0?y/h:0)+")"; placeBird(); }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  window.addEventListener("resize", placeBird, {passive:true});
+  onScroll();
 
   var watch = document.querySelectorAll(".rv");
   var extra = [document.getElementById("systemCard"), document.getElementById("connWrap")];
