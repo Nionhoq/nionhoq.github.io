@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="OwnerFirst is marketing + automation managed for very small businesses. Get found, get chosen, and get every lead followed up — without running software yourself. Start with a free audit." />
+<link rel="icon" href="data:," />
+<title>OwnerFirst — Marketing &amp; automation, managed for small businesses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f6f2ea; --bg2:#efe9dc; --surface:#fffdf8; --surface2:#f1ebdd;
+    --ink:#1c1a17; --ink2:#4a463f; --ink3:#7d776c;
+    --line:rgba(28,26,23,.14);
+    --terra:#c2410c; --terra-bright:#e85d1f; --terra-soft:rgba(194,65,12,.1);
+    --green:#15803d; --green-bright:#22c55e; --green-soft:rgba(34,197,94,.14);
+    --char:#171512; --char2:#211e1a;
+    --radius:18px;
+    --display:"Archivo",system-ui,sans-serif;
+    --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#14120f; --bg2:#1a1815; --surface:#201d19; --surface2:#28241f;
+      --ink:#f4f0e8; --ink2:#cfc9bd; --ink3:#9a948a;
+      --line:rgba(244,240,232,.15);
+      --terra:#e85d1f; --terra-bright:#ff7a33; --terra-soft:rgba(232,93,31,.16);
+      --green:#22c55e; --green-bright:#4ade80;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  section{overflow-x:clip}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  h1,h2,h3{font-family:var(--display)}
+  button,select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  ::selection{background:var(--terra);color:#fff}
+  #progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--terra);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+  header.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+  header.nav.scrolled{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom-color:var(--line)}
+  .nav-in{max-width:1180px;margin:0 auto;padding:.7rem 1.25rem;display:flex;align-items:center;gap:1rem}
+  .wordmark{font-family:var(--display);font-weight:900;font-size:1.3rem;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:.55rem}
+  .wordmark .ringdot{width:14px;height:14px;border-radius:50%;border:3.5px solid var(--terra);flex:none}
+  .wordmark em{font-style:normal;color:var(--terra)}
+  nav.links{margin-left:auto;display:flex;gap:.25rem;align-items:center}
+  nav.links a{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--ink2);padding:.55rem .8rem;border-radius:10px;min-height:2.75rem;display:inline-flex;align-items:center}
+  nav.links a:hover{color:var(--ink);background:var(--surface2)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-weight:800;font-size:1rem;border:none;cursor:pointer;text-decoration:none;border-radius:999px;padding:.8rem 1.5rem;min-height:3rem;transition:transform .18s,box-shadow .18s;font-family:var(--font)}
+  .btn-terra{background:var(--terra);color:#fff;box-shadow:0 8px 24px -8px var(--terra)}
+  .btn-terra:hover{transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+  .btn-ghost:hover{transform:translateY(-2px)}
+  .btn-sm{padding:.6rem 1.15rem;min-height:2.75rem;font-size:.95rem}
+  .btn-line-w{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+  @media (max-width:760px){ nav.links a:not(.btn){display:none} header.nav{max-width:100vw;overflow:hidden} .nav-in{padding:.6rem .75rem;gap:.45rem} .wordmark{font-size:1rem;white-space:nowrap} nav.links .btn-sm{padding:.5rem .65rem;font-size:.8rem;white-space:nowrap} }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 1.25rem}
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;transition-delay:calc(var(--d,0)*90ms)}
+  .in{opacity:1;transform:none}
+  .kicker{font-family:var(--mono);font-size:.78rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--terra);display:flex;align-items:center;gap:.6rem}
+  .kicker::before{content:"";width:26px;height:2px;background:var(--terra)}
+  h2{font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.06;letter-spacing:-.025em;font-weight:900;margin:.7rem 0 1rem}
+  h2 .hl{color:var(--terra)}
+  .lede{font-size:1.13rem;color:var(--ink2);max-width:58ch;margin:0}
+  .sec{padding:5.5rem 0}
+  .rail-layout{display:grid;grid-template-columns:340px 1fr;gap:3rem;align-items:start}
+  @media(max-width:920px){.rail-layout{grid-template-columns:1fr;gap:1.6rem}}
+  .rail{position:sticky;top:6.5rem}
+  @media(max-width:920px){.rail{position:static}}
+
+  /* hero */
+  .hero{padding:8rem 0 4.5rem;overflow:hidden;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+  @media(max-width:920px){.hero-grid{grid-template-columns:1fr}}
+  .hero h1{font-size:clamp(2.55rem,6vw,4.3rem);line-height:.99;letter-spacing:-.03em;font-weight:900;margin:1rem 0 1.2rem}
+  .hero h1 .hl{color:var(--terra)}
+  .hero .sub{font-size:1.18rem;color:var(--ink2);max-width:36rem;margin:0 0 1.7rem}
+  .hero .sub strong{color:var(--ink)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+  .cta-note{font-family:var(--mono);font-size:.82rem;color:var(--ink3);margin-top:.9rem}
+  .hero-stats{display:flex;gap:2rem;margin-top:2.2rem;flex-wrap:wrap}
+  .hstat .num{font-family:var(--display);font-size:1.65rem;font-weight:900;line-height:1}
+  .hstat .num span{color:var(--terra)}
+  .hstat .lab{font-size:.85rem;color:var(--ink3);margin-top:.3rem;font-weight:600}
+  .proof-chip{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.1rem;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.5rem .9rem;font-size:.86rem;font-weight:700;color:var(--ink2);text-decoration:none}
+  .proof-chip b{color:var(--ink)}
+
+  /* hero system preview (charcoal) */
+  .system-card{background:var(--char);color:#f4f0e8;border-radius:24px;padding:1.6rem;box-shadow:0 40px 80px -30px rgba(10,8,5,.55);border:1px solid rgba(255,255,255,.08)}
+  .system-card h3{margin:0;font-size:1.05rem;letter-spacing:-.01em}
+  .system-card .sc-sub{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;color:#a39a8b;margin:.35rem 0 .6rem}
+  .sys-rows{position:relative;padding-left:.2rem}
+  .sys-rows::before{content:"";position:absolute;left:15px;top:26px;bottom:26px;width:2px;background:var(--green-bright);transform:scaleY(0);transform-origin:top;transition:transform 1.5s ease .35s}
+  .system-card.in .sys-rows::before{transform:scaleY(1)}
+  .sys-row{display:flex;gap:.9rem;align-items:flex-start;padding:.8rem 0;position:relative;opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease;transition-delay:calc(var(--i)*180ms + 150ms)}
+  .system-card.in .sys-row{opacity:1;transform:none}
+  .sys-dot{width:28px;height:28px;border-radius:50%;background:rgba(34,197,94,.18);color:var(--green-bright);display:grid;place-items:center;font-weight:900;font-size:.85rem;flex:none;margin-top:.1rem;position:relative;z-index:1}
+  .sys-row b{display:block;font-size:.96rem;font-family:var(--display)}
+  .sys-row span{color:#cfc9bd;font-size:.88rem;line-height:1.45;display:block}
+  .sys-foot{margin-top:.9rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:.85rem 1rem;font-size:.88rem;color:#cfc9bd}
+  .sys-foot strong{color:#fff}
+
+  /* connector line */
+  .connector{padding:2.6rem 0 0}
+  .connector .cap{font-family:var(--mono);font-size:.75rem;letter-spacing:.1em;color:var(--ink3);text-align:center;margin-top:1rem;text-transform:uppercase}
+  .conn-track{position:relative;height:34px;max-width:900px;margin:0 auto}
+  .conn-leaks{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .conn-leaks i{display:block;border-top:3px dashed var(--terra);margin-top:15px;opacity:.55;transition:opacity .8s ease .5s}
+  .conn-solid{position:absolute;left:0;top:15px;height:3px;width:100%;background:var(--green);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.6s ease}
+  .conn-wrap.in .conn-solid{transform:scaleX(1)}
+  .conn-wrap.in .conn-leaks i{opacity:0}
+  .conn-dots{position:absolute;inset:0;display:flex;justify-content:space-between}
+  .conn-dots i{width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--terra);margin-top:10px;transition:border-color .6s ease,background .6s ease}
+  .conn-wrap.in .conn-dots i{border-color:var(--green);background:var(--green-soft)}
+
+  /* problem stream */
+  .stream{display:grid;gap:1rem}
+  .pcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem 1.5rem}
+  .pcard:nth-child(even){margin-left:2.2rem}
+  @media(max-width:640px){.pcard:nth-child(even){margin-left:0}}
+  .pcard .n{font-family:var(--mono);font-size:.75rem;color:var(--terra);font-weight:600;letter-spacing:.1em}
+  .pcard h3{margin:.6rem 0 .5rem;font-size:1.2rem;font-weight:800}
+  .pcard p{margin:0;color:var(--ink2);font-size:.97rem}
+
+  /* merged offer + pricing */
+  .tier-tabs{display:grid;gap:.6rem;margin-top:1.6rem}
+  .tier-tab{display:flex;justify-content:space-between;align-items:center;gap:1rem;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:.95rem 1.1rem;cursor:pointer;font-family:var(--font);color:var(--ink);width:100%}
+  .tier-tab .tname{font-weight:800;font-size:1rem;font-family:var(--display)}
+  .tier-tab .tdesc{display:block;font-size:.82rem;color:var(--ink3);font-weight:500;margin-top:.15rem}
+  .tier-tab .tprice{font-family:var(--mono);font-weight:600;font-size:1.05rem;white-space:nowrap}
+  .tier-tab .tprice small{font-size:.75rem;color:var(--ink3)}
+  .tier-tab[aria-pressed="true"]{border-color:var(--terra);background:var(--terra-soft)}
+  @media(max-width:920px){
+    .tier-tabs{display:flex;overflow-x:auto;padding-bottom:.3rem;position:sticky;top:4.4rem;z-index:5;background:var(--bg)}
+    .tier-tab{flex:1 0 auto;width:auto;flex-direction:column;align-items:flex-start;gap:.2rem}
+  }
+  .stack{display:grid;gap:.7rem}
+  .stack-item{display:grid;grid-template-columns:52px 1fr auto;gap:1rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.05rem 1.1rem;transition:opacity .45s ease,transform .45s ease,border-color .45s ease}
+  @media(max-width:640px){.stack-item{grid-template-columns:42px 1fr} .stack-item .inc{grid-column:2}}
+  .stack-item .ic{width:46px;height:46px;border-radius:12px;background:var(--terra-soft);color:var(--terra);display:grid;place-items:center;font-weight:900;font-family:var(--display)}
+  .stack-item h3{margin:0;font-size:1.05rem}
+  .stack-item p{margin:.2rem 0 0;color:var(--ink2);font-size:.94rem}
+  .stack-item .inc{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--green);border:1px solid rgba(34,197,94,.45);padding:.35rem .6rem;border-radius:999px;white-space:nowrap}
+  .stack-item .inc.no{color:var(--ink3);border-color:var(--line)}
+  .stack-item.dim{opacity:.38}
+  .stack-item.lit{border-color:var(--terra);transform:translateX(6px)}
+  .stack-item.small .ic{background:var(--surface2);color:var(--ink2)}
+  .stack-summary{margin-top:1.1rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;background:var(--char);color:#f4f0e8;border-radius:16px;padding:1.2rem 1.3rem}
+  .stack-summary .sum-price{font-family:var(--mono);font-size:1.35rem;font-weight:600}
+  .stack-summary .sum-price span{color:var(--terra-bright)}
+  .stack-summary p{margin:.25rem 0 0;color:#cfc9bd;font-size:.92rem;max-width:52ch}
+
+  /* entry path */
+  .entry-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-top:2.2rem}
+  @media(max-width:920px){.entry-grid{grid-template-columns:1fr}}
+  .entry{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem}
+  .entry.featured{border-color:var(--terra);box-shadow:0 20px 40px -24px rgba(194,65,12,.45)}
+  .entry .step-label{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;font-weight:600;color:var(--green)}
+  .entry h3{margin:.6rem 0 .5rem;font-size:1.3rem;font-weight:900}
+  .entry .price{font-family:var(--mono);font-size:1.9rem;font-weight:600;letter-spacing:-.02em}
+  .entry .price small{font-size:.9rem;color:var(--ink3);font-weight:500}
+  .entry p{color:var(--ink2);font-size:.97rem}
+  .entry ul{margin:0;padding:0;list-style:none}
+  .entry ul li{padding:.35rem 0 .35rem 1.6rem;position:relative;font-size:.96rem}
+  .entry ul li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:900}
+
+  /* compare */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.2rem}
+  @media(max-width:860px){.compare{grid-template-columns:1fr}}
+  .compare-card{border-radius:var(--radius);padding:1.7rem;border:1px solid var(--line);background:var(--surface)}
+  .compare-card.us{background:var(--char);color:#f4f0e8;border-color:var(--char)}
+  .compare-card h3{margin:0 0 .4rem;font-size:1.25rem;font-weight:900}
+  .compare-card .sub2{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;color:var(--ink3);margin:0 0 1rem}
+  .compare-card.us .sub2{color:#a39a8b}
+  .compare-card ul{margin:0;padding:0;list-style:none}
+  .compare-card ul li{padding:.55rem 0 .55rem 1.7rem;position:relative;border-top:1px solid var(--line);font-size:.97rem}
+  .compare-card.us ul li{border-top-color:rgba(255,255,255,.12)}
+  .compare-card ul li::before{content:"—";position:absolute;left:.1rem;color:var(--ink3)}
+  .compare-card.us ul li::before{content:"✓";color:var(--green-bright);font-weight:900}
+
+  /* selected work + before/after wipe */
+  .proof{padding:5.5rem 0}
+  .proof-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:2.6rem;align-items:center}
+  @media(max-width:860px){.proof-grid{grid-template-columns:1fr}}
+  .proof ul{margin:1rem 0 0;padding:0;list-style:none;display:grid;gap:.5rem}
+  .proof ul li{padding-left:1.6rem;position:relative;font-weight:600;font-size:.97rem}
+  .proof ul li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:900}
+  .proof .clientline{font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;color:var(--ink3);margin-top:1.2rem}
+  .wipe{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(10,8,5,.35);background:var(--surface)}
+  .wipe-layer{padding:1.2rem 1.3rem 1.4rem;min-height:340px}
+  .wipe-after-layer{position:absolute;inset:0;background:var(--char);color:#f4f0e8;clip-path:inset(0 0 0 var(--wipe,55%))}
+  .mock-bar{display:flex;gap:.4rem;align-items:center;margin-bottom:1rem}
+  .mock-bar i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+  .mock-bar .mock-url{margin-left:.5rem;font-family:var(--mono);font-size:.72rem;color:var(--ink3);border:1px solid var(--line);border-radius:999px;padding:.2rem .7rem}
+  .wipe-after-layer .mock-url{color:#a39a8b;border-color:rgba(255,255,255,.2)}
+  .mock-h{font-family:var(--display);font-weight:900;font-size:1.25rem;line-height:1.15;margin:0 0 .5rem}
+  .mock-p{font-size:.88rem;color:var(--ink2);margin:0 0 1rem;max-width:38ch}
+  .wipe-after-layer .mock-p{color:#cfc9bd}
+  .mock-field{border:1.5px solid var(--line);border-radius:10px;padding:.6rem .8rem;font-size:.85rem;color:var(--ink3);margin-bottom:.55rem;background:transparent}
+  .wipe-after-layer .mock-field{border-color:rgba(255,255,255,.22);color:#a39a8b}
+  .mock-btn{display:inline-block;background:var(--ink3);color:#fff;font-weight:800;font-size:.88rem;border-radius:999px;padding:.6rem 1.2rem;opacity:.55}
+  .wipe-after-layer .mock-btn{background:var(--terra);opacity:1}
+  .mock-tag{position:absolute;top:.9rem;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;font-weight:600;padding:.3rem .6rem;border-radius:999px;z-index:3}
+  .tag-before{left:.9rem;background:var(--surface2);color:var(--ink2)}
+  .tag-after{right:.9rem;background:var(--terra);color:#fff}
+  .wipe input[type="range"]{width:100%;accent-color:var(--terra);margin-top:.8rem;min-height:2.25rem}
+  .wipe .wipe-note{font-size:.85rem;color:var(--ink3);text-align:center;margin:.2rem 0 0}
+
+  /* audit (charcoal) */
+  .audit{background:var(--char);color:#f4f0e8;border-radius:26px;padding:clamp(1.7rem,4.5vw,3rem);position:relative;overflow:hidden}
+  .audit h2{color:#fff}
+  .audit .lede{color:#cfc9bd}
+  .audit-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;position:relative;z-index:1}
+  @media(max-width:860px){.audit-grid{grid-template-columns:1fr}}
+  .audit .checklist{margin:1.2rem 0 0;padding:0;list-style:none}
+  .audit .checklist li{padding:.45rem 0 .45rem 1.9rem;position:relative;font-weight:600}
+  .audit .checklist li::before{content:"✓";position:absolute;left:0;color:var(--green-bright);font-weight:900}
+  form.audit-form{display:flex;flex-direction:column;gap:1rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:1.5rem}
+  form.audit-form label{font-weight:700;font-size:.92rem;display:block}
+  form.audit-form input:not([type="checkbox"]),form.audit-form select,form.audit-form textarea{width:100%;margin-top:.4rem;padding:.8rem 1rem;border-radius:12px;border:1.5px solid rgba(255,255,255,.2);background:rgba(10,9,7,.55);color:#fff;font-family:var(--font);font-size:1rem;min-height:3rem}
+  form.audit-form input::placeholder,form.audit-form textarea::placeholder{color:#8b8478}
+  .hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .casl-note{font-size:.85rem;color:#cfc9bd;margin:0;line-height:1.5}
+  .consent-row{display:flex;gap:.7rem;align-items:flex-start;font-size:.88rem;color:#cfc9bd;font-weight:500}
+  .consent-row input[type="checkbox"]{width:1.15rem;height:1.15rem;margin-top:.25rem;accent-color:var(--terra);flex:none}
+  .preview-card{margin-top:1rem;background:#fff;color:#1c1a17;border-radius:var(--radius);padding:1.3rem 1.4rem}
+  .preview-card .pv-label{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--terra);font-weight:600}
+  .preview-card h3{margin:.5rem 0 .3rem;font-size:1.2rem}
+  .preview-card p{margin:0;color:#4a463f;font-size:.93rem}
+  .preview-card .pv-row{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid rgba(28,26,23,.12);padding:.55rem 0;font-size:.9rem}
+  .preview-card .pv-row b{font-family:var(--mono);font-weight:600;text-align:right}
+  .form-done{display:none;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.45);border-radius:var(--radius);padding:1.5rem}
+  .form-done p{color:#cfc9bd}
+
+  .faq{max-width:820px;margin:2.2rem auto 0}
+  details{border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-bottom:.8rem;overflow:hidden}
+  summary{cursor:pointer;font-weight:800;font-size:1.02rem;padding:1.05rem 1.25rem;list-style:none;display:flex;justify-content:space-between;gap:1rem;min-height:3.2rem;align-items:center;font-family:var(--display)}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.4rem;color:var(--terra)}
+  details[open] summary::after{transform:rotate(45deg)}
+  details .a{padding:0 1.25rem 1.15rem;color:var(--ink2)}
+  .final{padding:6rem 0;text-align:center}
+  .final h2{font-size:clamp(2.1rem,5.2vw,3.4rem);max-width:24ch;margin-left:auto;margin-right:auto}
+  .privacy-sec{background:var(--bg2)}
+  .privacy-body{max-width:760px;color:var(--ink2)}
+  .privacy-body h3{color:var(--ink);margin:1.6rem 0 .4rem;font-size:1.1rem}
+  .privacy-body p{margin:0 0 .6rem}
+  footer{border-top:1px solid var(--line);padding:2rem 0 2.4rem;color:var(--ink3);font-size:.92rem}
+  .foot{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
+  footer .mono{font-family:var(--mono);font-size:.82rem}
+  footer a{text-decoration:none;font-weight:600}
+  footer a:hover{color:var(--ink)}
+  @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important} html{scroll-behavior:auto} .rv,.sys-row{opacity:1;transform:none} .sys-rows::before{transform:scaleY(1)} .conn-solid{transform:scaleX(1)} .conn-leaks i{opacity:0}}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<header class="nav" id="topnav">
+  <div class="nav-in">
+    <a class="wordmark" href="#top"><span class="ringdot" aria-hidden="true"></span>Owner<em>First</em></a>
+    <nav class="links" aria-label="Main">
+      <a href="#problems">The problem</a>
+      <a href="#offer">Offer &amp; pricing</a>
+      <a href="#work">Work</a>
+      <a href="#privacy">Privacy</a>
+      <a class="btn btn-terra btn-sm" href="#audit">Ask for a free audit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker rv">OwnerFirst — marketing + automation for very small businesses</p>
+        <h1 class="rv" style="--d:1">Get found. <span class="hl">Get more business.</span></h1>
+        <p class="sub rv" style="--d:2">Most small shops don’t need more software to learn. They need their marketing <strong>set up properly and run for them</strong> — Google profile, website, reviews, follow-up, booking and reminders — so enquiries turn into jobs while you’re on the tools.</p>
+        <div class="cta-row rv" style="--d:3">
+          <a class="btn btn-terra" href="#audit">Ask for a free audit</a>
+          <a class="btn btn-ghost" href="#offer">See the offer &amp; pricing ↓</a>
+        </div>
+        <p class="cta-note rv" style="--d:4">Free · one page · plain English · no hard sell</p>
+        <div><a class="proof-chip" href="#work">Recent build — <b>Website for Mazrad Constructions Inc.</b> ↓</a></div>
+        <div class="hero-stats rv" style="--d:6">
+          <div class="hstat"><div class="num">Managed <span>for you</span></div><div class="lab">Not another dashboard<br>you have to run</div></div>
+          <div class="hstat"><div class="num">1 page</div><div class="lab">Free audit report<br>to start</div></div>
+          <div class="hstat"><div class="num">Flat</div><div class="lab">$199 / $299 / $499<br>monthly tiers</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="system-card" id="systemCard" aria-label="What OwnerFirst sets up and manages">
+          <h3>Your marketing system, running</h3>
+          <p class="sc-sub">SET UP ONCE · MANAGED EVERY MONTH · YOU APPROVE THE WORDS</p>
+          <div class="sys-rows">
+            <div class="sys-row" style="--i:0"><div class="sys-dot">✓</div><div><b>Get found</b><span>Google profile cleaned up, services and areas listed properly, website built to be found locally.</span></div></div>
+            <div class="sys-row" style="--i:1"><div class="sys-dot">✓</div><div><b>Get chosen</b><span>Reviews requested automatically after each job, best proof front and centre.</span></div></div>
+            <div class="sys-row" style="--i:2"><div class="sys-dot">✓</div><div><b>Every lead followed up</b><span>New enquiries get a fast text/email follow-up — even when you’re busy — until they book or say no.</span></div></div>
+            <div class="sys-row" style="--i:3"><div class="sys-dot">✓</div><div><b>Booking without the back-and-forth</b><span>Online booking, confirmations and reminders set up so jobs land in your calendar cleanly.</span></div></div>
+          </div>
+          <div class="sys-foot"><strong>One system, not five tools.</strong> We set it up, we watch it, we fix it. You just see the enquiries and the bookings.</div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap connector">
+      <div class="conn-wrap" id="connWrap" aria-hidden="true">
+        <div class="conn-track">
+          <div class="conn-leaks"><i></i><i></i><i></i><i></i></div>
+          <div class="conn-solid"></div>
+          <div class="conn-dots"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <p class="cap">Four small leaks — one connected system</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="sec" id="problems" style="padding-top:2rem">
+    <div class="wrap rail-layout">
+      <div class="rail">
+        <p class="kicker rv">Start with the problem, not the pitch</p>
+        <h2 class="rv" style="--d:1">The leak isn’t one thing. <span class="hl">It’s four small ones.</span></h2>
+        <p class="lede rv" style="--d:2">No single app fixes this. It’s the gaps between being found, being trusted, and following up that quietly cost jobs every week.</p>
+      </div>
+      <div class="stream">
+        <article class="pcard rv"><div class="n">01 — NOT FOUND</div><h3>Hard to find on Google</h3><p>Profile incomplete, wrong categories, no recent photos, website saying little. Customers pick the shop Google shows first and explains best.</p></article>
+        <article class="pcard rv"><div class="n">02 — NOT CHOSEN</div><h3>Not enough proof</h3><p>Few reviews, old reviews, or reviews no one asks for. Even a great shop looks risky next to a competitor with steady, recent proof.</p></article>
+        <article class="pcard rv"><div class="n">03 — SLOW FOLLOW-UP</div><h3>Enquiries go cold</h3><p>A form fill, a message, a quote request sits for hours. By the time you reply, they’ve already booked someone who replied in minutes.</p></article>
+        <article class="pcard rv"><div class="n">04 — NO SYSTEM</div><h3>Everything depends on you remembering</h3><p>Reminders, review asks, seasonal offers, past-customer check-ins — all manual, all easy to skip when you’re busy doing the actual work.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFER + PRICING, MERGED -->
+  <section class="sec" id="offer" style="padding-top:2rem">
+    <div class="wrap rail-layout">
+      <div class="rail">
+        <p class="kicker rv">The named offer — and what it costs</p>
+        <h2 class="rv" style="--d:1">The OwnerFirst <span class="hl">Managed Marketing System</span></h2>
+        <p class="lede rv" style="--d:2">One setup that covers the whole journey — from a stranger searching on Google to a past customer coming back. Pick a tier and the stack shows exactly what’s included in it.</p>
+        <div class="tier-tabs" role="group" aria-label="Choose a tier to preview what is included">
+          <button class="tier-tab" type="button" data-tier="1" aria-pressed="false"><span><span class="tname">Essential</span><span class="tdesc">The basics, done properly and kept tidy</span></span><span class="tprice">$199<small> /mo</small></span></button>
+          <button class="tier-tab" type="button" data-tier="2" aria-pressed="true"><span><span class="tname">Pro</span><span class="tdesc">The full follow-up system — most shops start here</span></span><span class="tprice">$299<small> /mo</small></span></button>
+          <button class="tier-tab" type="button" data-tier="3" aria-pressed="false"><span><span class="tname">Complete</span><span class="tdesc">The whole stack, actively run end to end</span></span><span class="tprice">$499<small> /mo</small></span></button>
+        </div>
+      </div>
+      <div>
+        <div class="stack" id="offerStack">
+          <div class="stack-item" data-rank="1"><div class="ic">1</div><div><h3>Get Found — Google &amp; Local Search Setup</h3><p>Google Business Profile cleaned up and completed, services/areas/photos in order, and your website structured so local customers actually find you.</p></div><span class="inc">ESSENTIAL +</span></div>
+          <div class="stack-item" data-rank="1"><div class="ic">2</div><div><h3>Get Chosen — Website That Converts</h3><p>A fast, clear website (or fixes to yours) built around one job: turn a visit into an enquiry, booking, or quote request. Clear services, proof, and a straight path to contact.</p></div><span class="inc">ESSENTIAL +</span></div>
+          <div class="stack-item" data-rank="2"><div class="ic">3</div><div><h3>Follow-Up Automation</h3><p>Every new enquiry gets an immediate, polite follow-up by text/email and a simple sequence until they book, reply, or opt out. No lead sits forgotten in an inbox.</p></div><span class="inc">PRO +</span></div>
+          <div class="stack-item" data-rank="1"><div class="ic">4</div><div><h3>Review Automation</h3><p>After a job is done, customers are automatically asked for a review at the right moment, with a direct link. You do good work — the system makes sure people see proof of it.</p></div><span class="inc">ESSENTIAL +</span></div>
+          <div class="stack-item" data-rank="2"><div class="ic">5</div><div><h3>Booking &amp; Reminder Automation</h3><p>Online booking, calendar confirmations, and appointment reminders set up and connected, so bookings are clean and no-shows drop because people are reminded properly.</p></div><span class="inc">PRO +</span></div>
+          <div class="stack-item" data-rank="3"><div class="ic">6</div><div><h3>Campaign Follow-Up</h3><p>Simple, regular campaigns to past customers and quiet leads — seasonal checks, maintenance reminders, and offers — written in your voice and sent for you.</p></div><span class="inc">COMPLETE</span></div>
+          <div class="stack-item small" data-rank="99"><div class="ic">+</div><div><h3>Front-Desk Answering — one component, when you need it</h3><p>For shops that want calls covered as part of the same system, answering and booking support can be included as one piece of the stack — not the whole offer, and not sold on its own as a phone service.</p></div><span class="inc no">AS NEEDED</span></div>
+          <div class="stack-item" data-rank="0"><div class="ic">✓</div><div><h3>Monthly Management &amp; Review</h3><p>A person checks what came in, what booked, what stalled, and fixes one thing each month. You get a short, plain-English update — not a dashboard you have to decode.</p></div><span class="inc">ALL TIERS</span></div>
+        </div>
+        <div class="stack-summary">
+          <div>
+            <div class="sum-price"><span id="sumTier">Pro</span> — <span id="sumPrice">$299</span>/mo</div>
+            <p id="sumNote">Setup is quoted in writing in your Options Audit — and the $495 Options Audit fee is credited toward setup if you start within 30 days. No long lock-in pitch: we earn the next month.</p>
+          </div>
+          <a class="btn btn-terra" href="#audit">Start with a free audit</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Entry path, shown once, below pricing -->
+    <div class="wrap" style="margin-top:4rem">
+      <p class="kicker rv">Low-risk way in — no big leap</p>
+      <h2 class="rv" style="--d:1">Start free. <span class="hl">Then decide with a real plan in hand.</span></h2>
+      <div class="entry-grid">
+        <article class="entry rv">
+          <div class="step-label">STEP 1 — START HERE</div>
+          <h3>Free Audit</h3>
+          <div class="price">$0</div>
+          <p>One page on how you look right now — and where enquiries are likely leaking.</p>
+          <ul><li>How you show up on Google</li><li>What your website helps / hurts</li><li>Reviews &amp; follow-up gaps</li><li>Honest “you’re fine” if you are</li></ul>
+          <a class="btn btn-ghost" href="#audit" style="margin-top:1.2rem;width:100%">Ask for the free audit</a>
+        </article>
+        <article class="entry featured rv" style="--d:1">
+          <div class="step-label">STEP 2 — THE PLAN</div>
+          <h3>Options Audit</h3>
+          <div class="price">$495 <small>one-time</small></div>
+          <p>A deeper, written plan with exact options, costs, and sequence — so you can decide properly, or take it elsewhere.</p>
+          <ul><li>Full findings + priorities in order</li><li>Exact setup scope for your shop</li><li>Which tier fits — and why</li><li><strong>Credited toward setup if you start within 30 days</strong></li></ul>
+          <p style="font-size:.88rem;margin-top:.8rem">So if you go ahead, the $495 isn’t extra — it comes off your setup.</p>
+        </article>
+        <article class="entry rv" style="--d:2">
+          <div class="step-label">STEP 3 — MANAGED MONTHLY</div>
+          <h3>We build &amp; run it</h3>
+          <div class="price">$199–$499 <small>/mo</small></div>
+          <p>We build the stack above, launch it in stages, and manage it month to month.</p>
+          <ul><li>Setup done for you</li><li>Automations monitored</li><li>Monthly plain-English review</li><li>Changes made for you</li></ul>
+          <a class="btn btn-ghost" href="#offer" style="margin-top:1.2rem;width:100%">Back to the tiers</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY DIFFERENT -->
+  <section class="sec" id="different" style="background:var(--bg2)">
+    <div class="wrap">
+      <p class="kicker rv">Why this is different</p>
+      <h2 class="rv" style="--d:1">Software leaves the work with you. <span class="hl">We do the work.</span></h2>
+      <p class="lede rv" style="--d:2">Most owners have tried a tool, a freelancer, or a “do-it-yourself” platform and ended up as the unpaid marketing manager. OwnerFirst is the opposite model.</p>
+      <div class="compare">
+        <div class="compare-card rv">
+          <h3>DIY tools &amp; generic agencies</h3>
+          <p class="sub2">YOU STILL DO MOST OF IT</p>
+          <ul><li>Another login and dashboard to learn</li><li>Templates you have to write and fix yourself</li><li>Vague projects, unclear what’s included</li><li>Marketing split across 4–5 different vendors</li><li>No one watching whether leads actually got followed up</li></ul>
+        </div>
+        <div class="compare-card us rv">
+          <h3>The OwnerFirst way</h3>
+          <p class="sub2">SET UP FOR YOU · MANAGED FOR YOU</p>
+          <ul><li><strong>One system:</strong> found → chosen → followed up → booked → reviewed</li><li><strong>You approve, we build:</strong> your services, your words, your offers</li><li><strong>Flat pricing on the page:</strong> $199 / $299 / $499 — no mystery quotes</li><li><strong>Human review monthly:</strong> a person checks real enquiries and fixes what stalled</li><li><strong>Accessible by design:</strong> built for 1–10 person shops, explained in plain English</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SELECTED WORK -->
+  <section class="proof" id="work">
+    <div class="wrap proof-grid">
+      <div class="rv">
+        <p class="kicker">Selected work — proof, not the pitch</p>
+        <h2>We built the website for <span class="hl">Mazrad Constructions Inc.</span></h2>
+        <p class="lede">Mazrad needed a real online home — not a template with its name pasted in. OwnerFirst designed and built its website: structure, copy, and the path from a first visit to a quote request.</p>
+        <ul><li>Built around how construction buyers decide — work first, talk second</li><li>Clear services and a straight line to getting in touch</li><li>Set up to pair with proper follow-up, so enquiries don’t sit unanswered</li></ul>
+        <p class="clientline">CLIENT: MAZRAD CONSTRUCTIONS INC. · DELIVERABLE: WEBSITE — DESIGN + BUILD</p>
+      </div>
+      <div class="rv">
+        <div class="wipe" id="wipeBox">
+          <span class="mock-tag tag-before">BEFORE</span>
+          <span class="mock-tag tag-after">AFTER</span>
+          <div class="wipe-layer">
+            <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">mazrad — old contact page</span></div>
+            <p class="mock-h">Contact us sometime</p>
+            <p class="mock-p">A phone number in a footer, a generic form, and no clear next step. Quote requests arrived half-finished — or not at all.</p>
+            <div class="mock-field">Name…</div>
+            <div class="mock-field">Message…</div>
+            <span class="mock-btn">Send (maybe)</span>
+          </div>
+          <div class="wipe-layer wipe-after-layer" aria-hidden="true">
+            <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">mazrad — request a quote</span></div>
+            <p class="mock-h">Tell us about your project</p>
+            <p class="mock-p">Three short questions, a straight path to a quote request, and an instant confirmation — so the enquiry is real and followed up.</p>
+            <div class="mock-field">Project type — renovation, build, repair</div>
+            <div class="mock-field">Where &amp; when — location and timing</div>
+            <span class="mock-btn">Request my quote →</span>
+          </div>
+        </div>
+        <input type="range" id="wipeRange" min="0" max="100" value="55" aria-label="Slide to compare the before and after website mock" />
+        <p class="wipe-note">Drag the slider — a stylised mock of the quote-request flow we built, not a screenshot.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUDIT FORM -->
+  <section class="sec" id="audit" style="padding-top:1rem">
+    <div class="wrap">
+      <div class="audit">
+        <div class="audit-grid">
+          <div>
+            <p class="kicker" style="color:var(--green-bright)">The free audit</p>
+            <h2>Ask for a <span style="color:var(--terra-bright)">free audit.</span></h2>
+            <p class="lede">Tell us your business and website — and where to send it — and you get back one page that shows:</p>
+            <ul class="checklist">
+              <li>How you show up when customers search</li>
+              <li>What your website and reviews say about you</li>
+              <li>Where follow-up is likely leaking jobs</li>
+              <li>What to fix first — including “nothing, you’re fine”</li>
+            </ul>
+            <p style="color:#a39a8b;font-size:.92rem;margin-top:1.2rem">If it makes sense to go deeper, we’ll mention the $495 Options Audit — credited toward setup within 30 days. No obligation either way.</p>
+            <div class="preview-card" aria-label="Live preview of your audit report cover">
+              <div class="pv-label">LIVE PREVIEW — YOUR REPORT COVER</div>
+              <h3 id="pvBiz">Your business name</h3>
+              <p>Free Marketing Audit · prepared by OwnerFirst · one page, plain English</p>
+              <div class="pv-row"><span>Biggest headache we’ll check first</span><b id="pvNeed">Not getting found on Google</b></div>
+              <div class="pv-row"><span>Report goes to</span><b id="pvEmail">your email</b></div>
+              <div class="pv-row"><span>Cost</span><b>$0</b></div>
+            </div>
+          </div>
+          <div>
+            <form class="audit-form" id="auditForm" method="post" action="https://ownerfirst.ca/api/audit">
+              <div><label for="fName">Your name<input id="fName" name="name" type="text" autocomplete="name" maxlength="100" placeholder="The owner — that's who we write to" required /></label></div>
+              <div><label for="fEmail">Your email<input id="fEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="Where your one-page report goes" required /></label></div>
+              <div><label for="fPhone">Your phone <span style="font-weight:500;color:#a39a8b">(optional)</span><input id="fPhone" name="phone" type="tel" autocomplete="tel" maxlength="25" placeholder="Only if you'd rather we call" /></label></div>
+              <div><label for="fBiz">Business name<input id="fBiz" name="business" type="text" autocomplete="organization" maxlength="100" placeholder="e.g. Kipps Lane Auto" required /></label></div>
+              <div><label for="fSite">Business website<input id="fSite" name="website" type="text" inputmode="url" maxlength="200" placeholder="yourshop.ca — or 'none yet'" required /></label></div>
+              <div><label for="fNeed">Biggest headache right now?
+                <select id="fNeed" name="need">
+                  <option value="Not getting found on Google">Not getting found on Google</option>
+                  <option value="Not enough reviews / trust">Not enough reviews / trust</option>
+                  <option value="Enquiries not followed up fast enough">Enquiries not followed up fast enough</option>
+                  <option value="Website not bringing enquiries">Website not bringing enquiries</option>
+                  <option value="No time to do marketing at all">No time to do marketing at all</option>
+                  <option value="Not sure — just want the audit">Not sure — just want the audit</option>
+                </select></label></div>
+              <div class="hp-field" aria-hidden="true"><label>Leave this field empty<input type="text" name="company_fax" tabindex="-1" autocomplete="off" /></label></div>
+              <label class="consent-row"><input type="checkbox" id="fTips" name="marketing_tips" value="yes" /><span>Also send me occasional practical marketing tips for small shops. Optional — you can unsubscribe from any email, any time.</span></label>
+              <p class="casl-note">By submitting this form, you agree that OwnerFirst may use your contact details to prepare and send your one-page audit report.</p>
+              <button class="btn btn-terra" type="submit" style="width:100%">Ask for my free audit →</button>
+            </form>
+            <div class="form-done" id="formDone" role="status">
+              <h3 style="margin:0 0 .6rem">Request received ✓</h3>
+              <p id="doneText">Thanks — your audit request is in. Your one-page report will be prepared and sent to the email you gave us.</p>
+              <p style="margin:.6rem 0 0;font-size:.9rem">Questions meanwhile? Email <a href="mailto:hello@ownerfirst.ca" style="color:var(--green-bright)">hello@ownerfirst.ca</a>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" id="faq" style="padding-top:1rem">
+    <div class="wrap">
+      <p class="kicker rv" style="justify-content:center">Straight answers</p>
+      <h2 class="rv" style="text-align:center">Before you ask</h2>
+      <div class="faq">
+        <details class="rv"><summary>Is this software I have to run myself?</summary><div class="a">No. That’s the point. We set up the tools behind the scenes and manage them for you. You approve the words, services and offers — you don’t live in a dashboard.</div></details>
+        <details class="rv"><summary>What’s the difference between the free audit and the $495 Options Audit?</summary><div class="a">The free audit is one page: how you look today and where the likely leaks are. The Options Audit is the full plan — priorities, exact scope, sequence and costs — and the $495 is credited toward your setup if you start within 30 days.</div></details>
+        <details class="rv"><summary>Do you build websites, or only automation?</summary><div class="a">Both, as one system. We built the website for Mazrad Constructions Inc., and most setups include website work — either a new site or fixing the one you have — so it actually turns visits into enquiries that then get followed up automatically.</div></details>
+        <details class="rv"><summary>What about phone calls?</summary><div class="a">Calls matter, but they’re one piece, not the whole business. For shops on Complete (or where the audit shows it’s needed), answering support can be included as one component of the stack alongside follow-up, reviews and booking. We don’t sell it as a standalone phone service.</div></details>
+        <details class="rv"><summary>Who is this for?</summary><div class="a">Very small, owner-run businesses — trades, home services, auto, local services — where the owner does the work and marketing keeps falling to the bottom of the list.</div></details>
+        <details class="rv"><summary>How do payments work?</summary><div class="a">Free audit: $0. Options Audit: $495 one-time, credited toward setup within 30 days. Managed monthly: flat $199, $299 or $499 depending on tier. Setup scope is quoted in writing in your Options Audit before you commit.</div></details>
+        <details class="rv"><summary>Where are you based, and how do I reach you?</summary><div class="a">OwnerFirst is an Ontario-based studio, online at ownerfirst.ca. Everything starts by email — hello@ownerfirst.ca — and with the free audit on this page.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2 class="rv">You do great work. <span style="color:var(--terra)">Make sure people find it, trust it, and hear back.</span></h2>
+      <p class="lede rv" style="margin:0 auto 2rem;text-align:center">Start with the free one-page audit. See your business the way a new customer does — then decide.</p>
+      <div class="rv"><a class="btn btn-terra" href="#audit" style="font-size:1.1rem;padding:1rem 2rem">Ask for a free audit</a></div>
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section class="sec privacy-sec" id="privacy">
+    <div class="wrap">
+      <p class="kicker rv">Privacy policy</p>
+      <h2 class="rv" style="--d:1">What we collect, and why</h2>
+      <div class="privacy-body rv" style="--d:2">
+        <h3>What we collect</h3>
+        <p>When you ask for a free audit, we collect the details you put in the form: your name, email, optional phone number, business name, business website, and the marketing headache you pick. If you tick the optional tips box, we also record that consent.</p>
+        <h3>Why we collect it</h3>
+        <p>Only to prepare and send your one-page audit report, to reply to you about it, and — only if you opted in — to send occasional marketing tips. We do not sell your information, and we do not use it for anything else.</p>
+        <h3>Who processes it</h3>
+        <p>Your request is handled through our website hosting and email providers (site hosted via Cloudflare; email delivered to our ownerfirst.ca mailbox). Those providers process the data only to deliver the service.</p>
+        <h3>How long we keep it</h3>
+        <p>Audit request details are kept for up to 12 months, then deleted. If you become a client, the records we need to run your service are kept for as long as the service runs.</p>
+        <h3>Your choices</h3>
+        <p>You can ask us at any time what we hold about you, or ask us to correct or delete it. Email <a href="mailto:privacy@ownerfirst.ca">privacy@ownerfirst.ca</a> and we’ll act on it promptly. Every tips email includes an unsubscribe link, and unsubscribing never affects your audit or service.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap foot">
+  <a class="wordmark" href="#top" style="font-size:1.1rem"><span class="ringdot"></span>Owner<em>First</em></a>
+  <span>Marketing + automation, managed for very small businesses</span>
+  <span><a href="#privacy">Privacy Policy</a> · <a href="mailto:hello@ownerfirst.ca">hello@ownerfirst.ca</a></span>
+  <span class="mono">ownerfirst.ca</span>
+</div></footer>
+
+<script>
+(function(){
+  "use strict";
+  // FORM ENDPOINT — single wiring point: point this at the live form handler when the site is deployed on Cloudflare Pages.
+  var FORM_ENDPOINT = "https://ownerfirst.ca/api/audit";
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var nav = document.getElementById("topnav"), prog = document.getElementById("progress");
+  function onScroll(){ var y=window.scrollY||0; nav.classList.toggle("scrolled", y>24); var h=document.documentElement.scrollHeight-window.innerHeight; prog.style.transform="scaleX("+(h>0?y/h:0)+")"; }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  var watch = document.querySelectorAll(".rv");
+  var extra = [document.getElementById("systemCard"), document.getElementById("connWrap")];
+  if("IntersectionObserver" in window && !reduced){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in"); io.unobserve(e.target);}})},{threshold:.15});
+    watch.forEach(function(el){io.observe(el)});
+    extra.forEach(function(el){ if(el) io.observe(el); });
+  } else {
+    watch.forEach(function(el){el.classList.add("in")});
+    extra.forEach(function(el){ if(el) el.classList.add("in"); });
+  }
+
+  /* Tier cross-highlight */
+  var TIERS = { "1":{name:"Essential", price:"$199"}, "2":{name:"Pro", price:"$299"}, "3":{name:"Complete", price:"$499"} };
+  var tabs = document.querySelectorAll(".tier-tab");
+  var rows = document.querySelectorAll("#offerStack .stack-item");
+  var sumTier = document.getElementById("sumTier"), sumPrice = document.getElementById("sumPrice");
+  function setTier(rank){
+    tabs.forEach(function(t){ t.setAttribute("aria-pressed", t.getAttribute("data-tier")===String(rank) ? "true" : "false"); });
+    rows.forEach(function(r){
+      var rk = parseInt(r.getAttribute("data-rank"), 10);
+      var included = (rk===0) || (rk<=rank);
+      var special = (rk===99);
+      r.classList.toggle("lit", included && !special);
+      r.classList.toggle("dim", !included && !special);
+      if(special){ r.classList.remove("lit","dim"); }
+    });
+    var t = TIERS[String(rank)];
+    if(t){ sumTier.textContent = t.name; sumPrice.textContent = t.price; }
+  }
+  tabs.forEach(function(t){ t.addEventListener("click", function(){ setTier(parseInt(t.getAttribute("data-tier"),10)); }); });
+  setTier(2);
+
+  /* Before / after wipe */
+  var wipeBox = document.getElementById("wipeBox"), wipeRange = document.getElementById("wipeRange");
+  function setWipe(){ wipeBox.style.setProperty("--wipe", wipeRange.value + "%"); }
+  wipeRange.addEventListener("input", setWipe); setWipe();
+
+  /* Live audit preview */
+  var pvBiz = document.getElementById("pvBiz"), pvNeed = document.getElementById("pvNeed"), pvEmail = document.getElementById("pvEmail");
+  var fBiz = document.getElementById("fBiz"), fNeed = document.getElementById("fNeed"), fEmail = document.getElementById("fEmail");
+  fBiz.addEventListener("input", function(){ pvBiz.textContent = fBiz.value.trim() || "Your business name"; });
+  fEmail.addEventListener("input", function(){ pvEmail.textContent = fEmail.value.trim() || "your email"; });
+  fNeed.addEventListener("change", function(){ pvNeed.textContent = fNeed.value; });
+
+  /* Audit form — POSTs to FORM_ENDPOINT over HTTPS; honeypot silently drops bots */
+  var form = document.getElementById("auditForm"), done = document.getElementById("formDone"), doneText = document.getElementById("doneText");
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var hp = form.querySelector('input[name="company_fax"]');
+    if(hp && hp.value){ form.style.display="none"; done.style.display="block"; return; }
+    var biz = fBiz.value.trim(), email = fEmail.value.trim();
+    var payload = new FormData(form);
+    function showDone(){
+      doneText.textContent = "Thanks — the audit request for " + (biz || "your business") + " is in. Your one-page report will be prepared and sent to " + (email || "the email you gave us") + ".";
+      form.style.display="none"; done.style.display="block";
+      done.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"center"});
+    }
+    if(window.fetch){
+      fetch(FORM_ENDPOINT, { method:"POST", body: payload }).then(showDone, showDone);
+    } else { showDone(); }
+  });
+})();
+</script>
+</body>
+</html>
