@@ -318,6 +318,22 @@
   .form-done{display:none;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.45);border-radius:var(--radius);padding:1.5rem}
   .form-done p{color:#cfc9bd}
 
+  /* guarantee */
+  .guarantee-card{background:var(--surface);border:1.5px solid var(--terra);border-radius:22px;padding:clamp(1.7rem,4.5vw,2.8rem);box-shadow:0 28px 60px -32px rgba(10,8,5,.35)}
+  .guarantee-card h2{margin:.6rem 0 .8rem}
+  .guarantee-promise{font-size:1.08rem;line-height:1.65;color:var(--ink);max-width:68ch;margin:0}
+  .guarantee-promise strong{color:var(--terra)}
+  .guarantee-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-top:1.8rem}
+  @media(max-width:860px){.guarantee-grid{grid-template-columns:1fr}}
+  .guarantee-box{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:1.3rem 1.4rem}
+  .guarantee-box h3{margin:0 0 .7rem;font-size:1rem;letter-spacing:-.01em}
+  .guarantee-box ul{margin:0;padding:0;list-style:none;display:grid;gap:.55rem}
+  .guarantee-box ul li{padding-left:1.6rem;position:relative;font-size:.96rem;line-height:1.5;color:var(--ink2)}
+  .guarantee-box ul li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:900}
+  .guarantee-box.conditions ul li::before{content:"—";color:var(--terra);font-weight:700}
+  .guarantee-box p{margin:.7rem 0 0;font-size:.9rem;color:var(--ink3);line-height:1.55}
+  .guarantee-note{margin-top:1.4rem;padding-top:1.1rem;border-top:1px solid var(--line);font-size:.92rem;color:var(--ink2);line-height:1.6;max-width:72ch}
+  .guarantee-note strong{color:var(--ink)}
   .faq{max-width:820px;margin:2.2rem auto 0}
   details{border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-bottom:.8rem;overflow:hidden}
   summary{cursor:pointer;font-weight:800;font-size:1.02rem;padding:1.05rem 1.25rem;list-style:none;display:flex;justify-content:space-between;gap:1rem;min-height:3.2rem;align-items:center;font-family:var(--display)}
@@ -523,6 +539,37 @@
     </div>
   </section>
 
+  <!-- GUARANTEE -->
+  <section class="sec" id="guarantee" style="padding-top:1rem;padding-bottom:3.5rem">
+    <div class="wrap">
+      <div class="guarantee-card rv">
+        <p class="kicker">Our promise — in writing</p>
+        <h2>The 60-Day <span class="hl">Working-or-Free</span> Guarantee</h2>
+        <p class="guarantee-promise">If, in your first 60 days, your system isn’t live and working, <strong>we work free until it is — and you can cancel owing nothing further.</strong> No cash refund, no fine-print escape. Just the work, finished.</p>
+        <div class="guarantee-grid">
+          <div class="guarantee-box">
+            <h3>What “working” means at Day 60</h3>
+            <ul>
+              <li>Your Google Business Profile is live and complete</li>
+              <li>Review requests are sending to your customers</li>
+              <li>Missed-call text-back is connected and working</li>
+            </ul>
+            <p>We check all three in writing at Day 60, from proof saved to your record as each milestone lands — test-call result, profile link, and campaign record.</p>
+          </div>
+          <div class="guarantee-box conditions">
+            <h3>The only two things we need from you</h3>
+            <ul>
+              <li>Approve your Google listing when we send it to you</li>
+              <li>Send us your past customer list for review requests</li>
+            </ul>
+            <p>If either is still missing, we’ll nudge you — and the 60-day clock pauses fairly until it arrives. That condition is what makes this guarantee safe for us to offer, and honest for you.</p>
+          </div>
+        </div>
+        <p class="guarantee-note"><strong>What happens if we miss:</strong> your monthly pauses, we work free until all three are live, and you can walk away owing nothing further. <strong>What this is not:</strong> a guarantee of jobs, rankings, or revenue — we can’t control whether a customer books. We <em>can</em> control whether your system is live and working, so that is exactly what we guarantee. It’s a service guarantee, not a cash refund.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- WHY DIFFERENT -->
   <section class="sec" id="different" style="background:var(--bg2)">
     <div class="wrap">
@@ -585,6 +632,7 @@
               <li>What to fix first — including “nothing, you’re fine”</li>
             </ul>
             <p style="color:#a39a8b;font-size:.92rem;margin-top:1.2rem">If it makes sense to go deeper, we’ll mention the $495 Options Audit — credited toward setup within 30 days. No obligation either way.</p>
+            <p style="color:#cfc9bd;font-size:.92rem;margin-top:.9rem;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:.85rem 1rem;background:rgba(255,255,255,.05)"><strong style="color:#fff">60-Day Working-or-Free Guarantee:</strong> every managed setup is covered — if your profile, review requests, and missed-call text-back aren’t live and working by Day 60, we work free until they are. <a href="#guarantee" style="color:var(--green-bright);font-weight:700">See the guarantee ↑</a></p>
             <div class="preview-card" aria-label="Live preview of your audit report cover">
               <div class="pv-label">LIVE PREVIEW — YOUR REPORT COVER</div>
               <h3 id="pvBiz">Your business name</h3>
@@ -637,6 +685,7 @@
         <details class="rv"><summary>Do you build websites, or only automation?</summary><div class="a">Both, as one system. Most setups include website work — either a new site or fixing the one you have — so it actually turns visits into enquiries that then get followed up automatically. Ongoing partnerships, like our current partnership with Mazrad Constructions Inc., run on a monthly retainer.</div></details>
         <details class="rv"><summary>What about phone calls?</summary><div class="a">Calls matter, but they’re one piece, not the whole business. For shops on Complete (or where the audit shows it’s needed), answering support can be included as one component of the stack alongside follow-up, reviews and booking. We don’t sell it as a standalone phone service.</div></details>
         <details class="rv"><summary>Who is this for?</summary><div class="a">Very small, owner-run businesses — trades, home services, auto, local services — where the owner does the work and marketing keeps falling to the bottom of the list.</div></details>
+        <details class="rv"><summary>What is the 60-day guarantee?</summary><div class="a">If within your first 60 days your Google profile isn’t live, review requests aren’t sending, and missed-call text-back isn’t working — and you’ve done your two parts (approved your listing and sent your customer list) — we work free until it’s all live, and you can cancel owing nothing further. It’s a guarantee that the system will be live and working, not a guarantee of jobs, rankings, or revenue, and not a cash refund.</div></details>
         <details class="rv"><summary>How do payments work?</summary><div class="a">Free audit: $0. Options Audit: $495 one-time, credited toward setup within 30 days. Managed monthly: flat $199, $299 or $499 depending on tier. Setup scope is quoted in writing in your Options Audit before you commit.</div></details>
         <details class="rv"><summary>Where are you based, and how do I reach you?</summary><div class="a">OwnerFirst is an Ontario-based studio, online at ownerfirst.ca. Everything starts by email — hello@ownerfirst.ca — and with the free audit on this page.</div></details>
       </div>
