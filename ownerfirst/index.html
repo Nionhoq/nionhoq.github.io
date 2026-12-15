@@ -255,7 +255,7 @@
   .compare-card ul li::before{content:"—";position:absolute;left:.1rem;color:var(--ink3)}
   .compare-card.us ul li::before{content:"✓";color:var(--green-bright);font-weight:900}
 
-  /* selected work + before/after wipe */
+  /* current partnership */
   .proof{padding:5.5rem 0}
   .proof-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:2.6rem;align-items:center}
   @media(max-width:860px){.proof-grid{grid-template-columns:1fr}}
@@ -263,6 +263,15 @@
   .proof ul li{padding-left:1.6rem;position:relative;font-weight:600;font-size:.97rem}
   .proof ul li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:900}
   .proof .clientline{font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;color:var(--ink3);margin-top:1.2rem}
+  .partner-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem;box-shadow:0 30px 60px -30px rgba(10,8,5,.22)}
+  .partner-card .pc-label{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;font-weight:600;color:var(--terra);text-transform:uppercase}
+  .partner-card h3{margin:.7rem 0 .4rem;font-size:1.55rem;font-weight:900;line-height:1.15;letter-spacing:-.02em}
+  .partner-card .pc-sub{color:var(--ink2);font-size:.97rem;margin:0}
+  .partner-rows{margin-top:1.4rem;border-top:1px solid var(--line)}
+  .partner-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+  .partner-row span{color:var(--ink3);font-weight:600}
+  .partner-row b{font-family:var(--mono);font-weight:600;text-align:right;font-size:.9rem}
+  .partner-row b.ongoing{color:var(--green)}
   .wipe{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(10,8,5,.35);background:var(--surface)}
   .wipe-layer{padding:1.2rem 1.3rem 1.4rem;min-height:340px}
   .wipe-after-layer{position:absolute;inset:0;background:var(--char);color:#f4f0e8;clip-path:inset(0 0 0 var(--wipe,55%))}
@@ -359,7 +368,7 @@
     <nav class="links" aria-label="Main">
       <a href="#problems">The problem</a>
       <a href="#offer">Offer &amp; pricing</a>
-      <a href="#work">Work</a>
+      <a href="#work">Partnership</a>
       <a href="#privacy">Privacy</a>
       <a class="btn btn-terra btn-sm" href="#audit">Ask for a free audit</a>
     </nav>
@@ -397,7 +406,7 @@
           <a class="btn btn-ghost" href="#offer">See the offer &amp; pricing ↓</a>
         </div>
         <p class="cta-note rv" style="--d:4">Free · one page · plain English · no hard sell</p>
-        <div><a class="proof-chip" href="#work">Recent build — <b>Website for Mazrad Constructions Inc.</b> ↓</a></div>
+        <div><a class="proof-chip" href="#work">Current partner — <b>Mazrad Constructions Inc.</b> · Monthly retainer ↓</a></div>
         <div class="hero-stats rv" style="--d:6">
           <div class="hstat"><div class="num">Managed <span>for you</span></div><div class="lab">Not another dashboard<br>you have to run</div></div>
           <div class="hstat"><div class="num">1 page</div><div class="lab">Free audit report<br>to start</div></div>
@@ -535,39 +544,27 @@
     </div>
   </section>
 
-  <!-- SELECTED WORK -->
+  <!-- CURRENT PARTNERSHIP -->
   <section class="proof" id="work">
     <div class="wrap proof-grid">
       <div class="rv">
-        <p class="kicker">Selected work — proof, not the pitch</p>
-        <h2>We built the website for <span class="hl">Mazrad Constructions Inc.</span></h2>
-        <p class="lede">Mazrad needed a real online home — not a template with its name pasted in. OwnerFirst designed and built its website: structure, copy, and the path from a first visit to a quote request.</p>
-        <ul><li>Built around how construction buyers decide — work first, talk second</li><li>Clear services and a straight line to getting in touch</li><li>Set up to pair with proper follow-up, so enquiries don’t sit unanswered</li></ul>
-        <p class="clientline">CLIENT: MAZRAD CONSTRUCTIONS INC. · DELIVERABLE: WEBSITE — DESIGN + BUILD</p>
+        <p class="kicker">Current partnership</p>
+        <h2>In partnership with <span class="hl">Mazrad Constructions Inc.</span></h2>
+        <p class="lede">Mazrad Constructions Inc. is a current OwnerFirst partner. Our engagement is an ongoing monthly retainer — a managed partnership, month to month.</p>
+        <ul><li>Ongoing partnership — active and current</li><li>Engagement: monthly retainer</li><li>One managed relationship, reviewed month to month</li></ul>
+        <p class="clientline">CURRENT PARTNER: MAZRAD CONSTRUCTIONS INC. · ENGAGEMENT: MONTHLY RETAINER · STATUS: ONGOING</p>
       </div>
       <div class="rv">
-        <div class="wipe" id="wipeBox">
-          <span class="mock-tag tag-before">BEFORE</span>
-          <span class="mock-tag tag-after">AFTER</span>
-          <div class="wipe-layer">
-            <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">mazrad — old contact page</span></div>
-            <p class="mock-h">Contact us sometime</p>
-            <p class="mock-p">A phone number in a footer, a generic form, and no clear next step. Quote requests arrived half-finished — or not at all.</p>
-            <div class="mock-field">Name…</div>
-            <div class="mock-field">Message…</div>
-            <span class="mock-btn">Send (maybe)</span>
-          </div>
-          <div class="wipe-layer wipe-after-layer" aria-hidden="true">
-            <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">mazrad — request a quote</span></div>
-            <p class="mock-h">Tell us about your project</p>
-            <p class="mock-p">Three short questions, a straight path to a quote request, and an instant confirmation — so the enquiry is real and followed up.</p>
-            <div class="mock-field">Project type — renovation, build, repair</div>
-            <div class="mock-field">Where &amp; when — location and timing</div>
-            <span class="mock-btn">Request my quote →</span>
+        <div class="partner-card">
+          <div class="pc-label">Current partner</div>
+          <h3>Mazrad Constructions Inc.</h3>
+          <p class="pc-sub">An ongoing OwnerFirst partnership.</p>
+          <div class="partner-rows">
+            <div class="partner-row"><span>Engagement</span><b>Monthly retainer</b></div>
+            <div class="partner-row"><span>Status</span><b class="ongoing">● Ongoing</b></div>
+            <div class="partner-row"><span>Model</span><b>Managed, month to month</b></div>
           </div>
         </div>
-        <input type="range" id="wipeRange" min="0" max="100" value="55" aria-label="Slide to compare the before and after website mock" />
-        <p class="wipe-note">Drag the slider — a stylised mock of the quote-request flow we built, not a screenshot.</p>
       </div>
     </div>
   </section>
@@ -637,7 +634,7 @@
       <div class="faq">
         <details class="rv"><summary>Is this software I have to run myself?</summary><div class="a">No. That’s the point. We set up the tools behind the scenes and manage them for you. You approve the words, services and offers — you don’t live in a dashboard.</div></details>
         <details class="rv"><summary>What’s the difference between the free audit and the $495 Options Audit?</summary><div class="a">The free audit is one page: how you look today and where the likely leaks are. The Options Audit is the full plan — priorities, exact scope, sequence and costs — and the $495 is credited toward your setup if you start within 30 days.</div></details>
-        <details class="rv"><summary>Do you build websites, or only automation?</summary><div class="a">Both, as one system. We built the website for Mazrad Constructions Inc., and most setups include website work — either a new site or fixing the one you have — so it actually turns visits into enquiries that then get followed up automatically.</div></details>
+        <details class="rv"><summary>Do you build websites, or only automation?</summary><div class="a">Both, as one system. Most setups include website work — either a new site or fixing the one you have — so it actually turns visits into enquiries that then get followed up automatically. Ongoing partnerships, like our current partnership with Mazrad Constructions Inc., run on a monthly retainer.</div></details>
         <details class="rv"><summary>What about phone calls?</summary><div class="a">Calls matter, but they’re one piece, not the whole business. For shops on Complete (or where the audit shows it’s needed), answering support can be included as one component of the stack alongside follow-up, reviews and booking. We don’t sell it as a standalone phone service.</div></details>
         <details class="rv"><summary>Who is this for?</summary><div class="a">Very small, owner-run businesses — trades, home services, auto, local services — where the owner does the work and marketing keeps falling to the bottom of the list.</div></details>
         <details class="rv"><summary>How do payments work?</summary><div class="a">Free audit: $0. Options Audit: $495 one-time, credited toward setup within 30 days. Managed monthly: flat $199, $299 or $499 depending on tier. Setup scope is quoted in writing in your Options Audit before you commit.</div></details>
@@ -784,10 +781,12 @@
   tabs.forEach(function(t){ t.addEventListener("click", function(){ setTier(parseInt(t.getAttribute("data-tier"),10)); }); });
   setTier(2);
 
-  /* Before / after wipe */
+  /* Before / after wipe (partnership section no longer uses it — guarded) */
   var wipeBox = document.getElementById("wipeBox"), wipeRange = document.getElementById("wipeRange");
-  function setWipe(){ wipeBox.style.setProperty("--wipe", wipeRange.value + "%"); }
-  wipeRange.addEventListener("input", setWipe); setWipe();
+  if(wipeBox && wipeRange){
+    var setWipe = function(){ wipeBox.style.setProperty("--wipe", wipeRange.value + "%"); };
+    wipeRange.addEventListener("input", setWipe); setWipe();
+  }
 
   /* Live audit preview */
   var pvBiz = document.getElementById("pvBiz"), pvNeed = document.getElementById("pvNeed"), pvEmail = document.getElementById("pvEmail");
