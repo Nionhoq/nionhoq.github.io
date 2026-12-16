@@ -670,7 +670,7 @@
             </div>
           </div>
           <div>
-            <form class="audit-form" id="auditForm" method="post" action="https://ownerfirst.ca/api/audit">
+            <form class="audit-form" id="auditForm" method="post" action="https://formsubmit.co/info@ownerfirst.ca">
               <div><label for="fName">Your name<input id="fName" name="name" type="text" autocomplete="name" maxlength="100" placeholder="The owner — that's who we write to" required /></label></div>
               <div><label for="fEmail">Your email<input id="fEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="Where your one-page report goes" required /></label></div>
               <div><label for="fPhone">Your phone <span style="font-weight:500;color:#a39a8b">(optional)</span><input id="fPhone" name="phone" type="tel" autocomplete="tel" maxlength="25" placeholder="Only if you'd rather we call" /></label></div>
@@ -686,8 +686,10 @@
                   <option value="Not sure — just want the audit">Not sure — just want the audit</option>
                 </select></label></div>
               <div class="hp-field" aria-hidden="true"><label>Leave this field empty<input type="text" name="company_fax" tabindex="-1" autocomplete="off" /></label></div>
+              <input type="hidden" name="_subject" value="New free audit request — ownerfirst.ca" /><input type="hidden" name="_template" value="table" /><input type="hidden" name="_captcha" value="false" /><input type="hidden" name="_replyto" id="fReplyTo" value="" />
               <label class="consent-row"><input type="checkbox" id="fTips" name="marketing_tips" value="yes" /><span>Also send me occasional practical marketing tips for small shops. Optional — you can unsubscribe from any email, any time.</span></label>
               <p class="casl-note">By submitting this form, you agree that OwnerFirst may use your contact details to prepare and send your one-page audit report.</p>
+              <p id="formError" role="alert" style="display:none;color:#ffb4a2;font-size:.92rem;margin:.6rem 0">That did not go through. Please email <a href="mailto:hello@ownerfirst.ca" style="color:#fff;font-weight:700">hello@ownerfirst.ca</a> and we will pick it up from there.</p>
               <button class="btn btn-terra" type="submit" style="width:100%">Ask for my free audit →</button>
             </form>
             <div class="form-done" id="formDone" role="status">
@@ -759,7 +761,7 @@
 (function(){
   "use strict";
   // FORM ENDPOINT — single wiring point: point this at the live form handler when the site is deployed on Cloudflare Pages.
-  var FORM_ENDPOINT = "https://ownerfirst.ca/api/audit";
+  var FORM_ENDPOINT = "https://formsubmit.co/ajax/info@ownerfirst.ca";
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   /* ——— Shiki: zen forest follows the season ——— */
@@ -878,15 +880,28 @@
     var hp = form.querySelector('input[name="company_fax"]');
     if(hp && hp.value){ form.style.display="none"; done.style.display="block"; return; }
     var biz = fBiz.value.trim(), email = fEmail.value.trim();
-    var payload = new FormData(form);
+    document.getElementById("fReplyTo").value = email;
+    var data = {};
+    new FormData(form).forEach(function(v,k){ data[k]=v; });
+    var btn = form.querySelector('button[type="submit"]');
+    var err = document.getElementById("formError");
+    err.style.display="none"; btn.disabled=true; btn.textContent="Sending…";
     function showDone(){
       doneText.textContent = "Thanks — the audit request for " + (biz || "your business") + " is in. Your one-page report will be prepared and sent to " + (email || "the email you gave us") + ".";
       form.style.display="none"; done.style.display="block";
       done.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"center"});
     }
+    function showError(){
+      btn.disabled=false; btn.textContent="Ask for my free audit →";
+      err.style.display="block";
+      err.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"center"});
+    }
     if(window.fetch){
-      fetch(FORM_ENDPOINT, { method:"POST", body: payload }).then(showDone, showDone);
-    } else { showDone(); }
+      fetch(FORM_ENDPOINT, { method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body: JSON.stringify(data) })
+        .then(function(r){ return r.json(); })
+        .then(function(j){ if(j && (j.success===true || j.success==="true")){ showDone(); } else { showError(); } })
+        .catch(showError);
+    } else { showError(); }
   });
 })();
 </script>
