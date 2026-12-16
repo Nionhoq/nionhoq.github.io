@@ -253,6 +253,16 @@
   .stack-summary .sum-price{font-family:var(--mono);font-size:1.35rem;font-weight:600}
   .stack-summary .sum-price span{color:var(--terra-bright)}
   .stack-summary p{margin:.25rem 0 0;color:#cfc9bd;font-size:.92rem;max-width:52ch}
+  .offer-notes{display:grid;gap:.8rem;margin-top:1rem}
+  .offer-note{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;font-size:.95rem;color:var(--ink2);line-height:1.55}
+  .offer-note strong{color:var(--ink)}
+  .entry-note{margin-top:1.2rem;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;color:var(--ink2);font-size:.96rem;line-height:1.6}
+  .retail-sec{background:var(--char);color:#f4f0e8;padding:3.2rem 0}
+  .retail-sec .kicker{color:var(--green-bright)}
+  .retail-sec .kicker::before{background:var(--green-bright)}
+  .retail-sec h2{color:#fff;font-size:clamp(1.6rem,3vw,2.2rem);margin:.6rem 0 .7rem}
+  .retail-sec p{color:#cfc9bd;max-width:62ch;margin:0;font-size:1.02rem;line-height:1.6}
+  .retail-inner{display:flex;flex-wrap:wrap;gap:1.5rem 2rem;align-items:center;justify-content:space-between}
 
   /* entry path */
   .entry-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-top:2.2rem}
@@ -527,9 +537,13 @@
         <div class="stack-summary">
           <div>
             <div class="sum-price"><span id="sumTier">Pro</span> — <span id="sumPrice">$299</span>/mo</div>
-            <p id="sumNote">Setup is quoted in writing in your Options Audit — and the $495 Options Audit fee is credited toward setup if you start within 30 days. No long lock-in pitch: we earn the next month.</p>
+            <p id="sumNote">Setup is quoted in writing before you commit — one fixed price, no surprises. No long lock-in pitch: we earn the next month.</p>
           </div>
           <a class="btn btn-terra" href="#audit">Start with a free audit</a>
+        </div>
+        <div class="offer-notes">
+          <p class="offer-note">You own everything: your domain, your Google profile, your phone number, and your review links are yours. If you cancel, everything keeps working and your number ports out with you.</p>
+          <p class="offer-note">Setup builds it once. Monthly means we send review requests after every job, reply to your reviews, keep your Google listing current, watch the missed-call follow-up, and send one jobs report a month.</p>
         </div>
       </div>
     </div>
@@ -548,12 +562,11 @@
           <a class="btn btn-ghost" href="#audit" style="margin-top:1.2rem;width:100%">Ask for the free audit</a>
         </article>
         <article class="entry featured rv" style="--d:1">
-          <div class="step-label">STEP 2 — THE PLAN</div>
-          <h3>Options Audit</h3>
-          <div class="price">$495 <small>one-time</small></div>
-          <p>A deeper, written plan with exact options, costs, and sequence — so you can decide properly, or take it elsewhere.</p>
-          <ul><li>Full findings + priorities in order</li><li>Exact setup scope for your shop</li><li>Which tier fits — and why</li><li><strong>Credited toward setup if you start within 30 days</strong></li></ul>
-          <p style="font-size:.88rem;margin-top:.8rem">So if you go ahead, the $495 isn’t extra — it comes off your setup.</p>
+          <div class="step-label">STEP 2 — SETUP</div>
+          <h3>Setup</h3>
+          <div class="price">Fixed price <small>quoted in writing</small></div>
+          <p>We build your system, one fixed price quoted in writing before you commit.</p>
+          <ul><li>Your system built for you</li><li>One fixed price, quoted in writing</li><li>No surprises before you commit</li><li>Built and launched in stages</li></ul>
         </article>
         <article class="entry rv" style="--d:2">
           <div class="step-label">STEP 3 — MANAGED MONTHLY</div>
@@ -564,6 +577,19 @@
           <a class="btn btn-ghost" href="#offer" style="margin-top:1.2rem;width:100%">Back to the tiers</a>
         </article>
       </div>
+      <p class="entry-note">Already have a setup that's messy — a suspended or duplicate Google profile, a website working against you? The $495 Options Audit is the diagnostic: a full written plan with exact scope and costs, credited toward your setup if you start within 30 days.</p>
+    </div>
+  </section>
+
+  <!-- RETAIL — SHOPIFY -->
+  <section class="retail-sec" id="retail">
+    <div class="wrap retail-inner">
+      <div>
+        <p class="kicker">A separate offer for retail</p>
+        <h2>Retail — Shopify</h2>
+        <p>OwnerFirst also runs Shopify store setup, cleanup, and management for retail brands. Packages are $499 / $899 / $1,499, starting with the free audit.</p>
+      </div>
+      <a class="btn btn-terra" href="#audit">Start with a free audit</a>
     </div>
   </section>
 
@@ -573,7 +599,7 @@
       <div class="guarantee-card rv">
         <p class="kicker">Our promise — in writing</p>
         <h2>The 60-Day <span class="hl">Working-or-Free</span> Guarantee</h2>
-        <p class="guarantee-promise">If, in your first 60 days, your system isn’t live and working, <strong>we work free until it is — and you can cancel owing nothing further.</strong> No cash refund, no fine-print escape. Just the work, finished.</p>
+        <p class="guarantee-promise">If any one of these is not working in the first 60 days — your Google profile live, review requests sending, missed-call text-back working — we work free until that item is live. The free work ends once that item is live, and you can cancel anytime owing nothing further.</p>
         <div class="guarantee-grid">
           <div class="guarantee-box">
             <h3>What “working” means at Day 60</h3>
@@ -593,7 +619,7 @@
             <p>If either is still missing, we’ll nudge you — and the 60-day clock pauses fairly until it arrives. That condition is what makes this guarantee safe for us to offer, and honest for you.</p>
           </div>
         </div>
-        <p class="guarantee-note"><strong>What happens if we miss:</strong> your monthly pauses, we work free until all three are live, and you can walk away owing nothing further. <strong>What this is not:</strong> a guarantee of jobs, rankings, or revenue — we can’t control whether a customer books. We <em>can</em> control whether your system is live and working, so that is exactly what we guarantee. It’s a service guarantee, not a cash refund.</p>
+        <p class="guarantee-note"><strong>What happens if we miss:</strong> your monthly pauses, we work free until that item is live — and the free work ends once it is, and you can walk away owing nothing further. <strong>What this is not:</strong> a guarantee of jobs, rankings, or revenue — we can’t control whether a customer books. We <em>can</em> control whether your system is live and working, so that is exactly what we guarantee. It’s a service guarantee, not a cash refund.</p>
       </div>
     </div>
   </section>
@@ -670,8 +696,8 @@
               <li>Where follow-up is likely leaking jobs</li>
               <li>What to fix first — including “nothing, you’re fine”</li>
             </ul>
-            <p style="color:#a39a8b;font-size:.92rem;margin-top:1.2rem">If it makes sense to go deeper, we’ll mention the $495 Options Audit — credited toward setup within 30 days. No obligation either way.</p>
-            <p style="color:#cfc9bd;font-size:.92rem;margin-top:.9rem;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:.85rem 1rem;background:rgba(255,255,255,.05)"><strong style="color:#fff">60-Day Working-or-Free Guarantee:</strong> every managed setup is covered — if your profile, review requests, and missed-call text-back aren’t live and working by Day 60, we work free until they are. <a href="#guarantee" style="color:var(--green-bright);font-weight:700">See the guarantee ↑</a></p>
+            <p style="color:#a39a8b;font-size:.92rem;margin-top:1.2rem">Most owners go straight from the free audit to a fixed-price setup quote. If your existing setup is messy, we'll suggest the $495 Options Audit first — a full diagnostic, credited toward setup within 30 days.</p>
+            <p style="color:#cfc9bd;font-size:.92rem;margin-top:.9rem;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:.85rem 1rem;background:rgba(255,255,255,.05)"><strong style="color:#fff">60-Day Working-or-Free Guarantee:</strong> every managed setup is covered — if any one of them — your profile, review requests, or missed-call text-back — isn't live and working by Day 60, we work free until that item is live. <a href="#guarantee" style="color:var(--green-bright);font-weight:700">See the guarantee ↑</a></p>
             <div class="preview-card" aria-label="Live preview of your audit report cover">
               <div class="pv-label">LIVE PREVIEW — YOUR REPORT COVER</div>
               <h3 id="pvBiz">Your business name</h3>
@@ -722,12 +748,13 @@
       <h2 class="rv" style="text-align:center">Before you ask</h2>
       <div class="faq">
         <details class="rv"><summary>Is this software I have to run myself?</summary><div class="a">No. That’s the point. We set up the tools behind the scenes and manage them for you. You approve the words, services and offers — you don’t live in a dashboard.</div></details>
-        <details class="rv"><summary>What’s the difference between the free audit and the $495 Options Audit?</summary><div class="a">The free audit is one page: how you look today and where the likely leaks are. The Options Audit is the full plan — priorities, exact scope, sequence and costs — and the $495 is credited toward your setup if you start within 30 days.</div></details>
+        <details class="rv"><summary>What’s the difference between the free audit and the $495 Options Audit?</summary><div class="a">The free audit is one page: how you look today and where the likely leaks are. Most owners go straight from there to a fixed-price setup quote. The Options Audit is the diagnostic for a messy existing setup — suspended or duplicate listings, a broken site — a full written plan with priorities, exact scope, sequence and costs, and the $495 is credited toward your setup if you start within 30 days.</div></details>
         <details class="rv"><summary>Do you build websites, or only automation?</summary><div class="a">Both, as one system. Most setups include website work — either a new site or fixing the one you have — so it actually turns visits into enquiries that then get followed up automatically. Ongoing partnerships, like our current partnership with Mazrad Constructions Inc., run on a monthly retainer.</div></details>
         <details class="rv"><summary>What about phone calls?</summary><div class="a">Calls matter, but they’re one piece, not the whole business. For shops on Complete (or where the audit shows it’s needed), answering support can be included as one component of the stack alongside follow-up, reviews and booking. We don’t sell it as a standalone phone service.</div></details>
         <details class="rv"><summary>Who is this for?</summary><div class="a">Very small, owner-run businesses — trades, home services, auto, local services — where the owner does the work and marketing keeps falling to the bottom of the list.</div></details>
-        <details class="rv"><summary>What is the 60-day guarantee?</summary><div class="a">If within your first 60 days your Google profile isn’t live, review requests aren’t sending, and missed-call text-back isn’t working — and you’ve done your two parts (approved your listing and sent your customer list) — we work free until it’s all live, and you can cancel owing nothing further. It’s a guarantee that the system will be live and working, not a guarantee of jobs, rankings, or revenue, and not a cash refund.</div></details>
-        <details class="rv"><summary>How do payments work?</summary><div class="a">Free audit: $0. Options Audit: $495 one-time, credited toward setup within 30 days. Managed monthly: flat $199, $299 or $499 depending on tier. Setup scope is quoted in writing in your Options Audit before you commit.</div></details>
+        <details class="rv"><summary>What is the 60-day guarantee?</summary><div class="a">If, within your first 60 days, any one of these is not working — your Google profile live, review requests sending, or missed-call text-back working — and you've done your two parts (approved your listing and sent your customer list), we work free until that item is live. The free work ends once it is live, and you can cancel anytime owing nothing further. It's a guarantee that the system will be live and working, not a guarantee of jobs, rankings, or revenue, and not a cash refund.</div></details>
+        <details class="rv"><summary>How do payments work?</summary><div class="a">Free audit: $0. Setup: one fixed price, quoted in writing before you commit. If your existing setup needs untangling first, the Options Audit is $495 one-time, credited toward setup within 30 days. Managed monthly: flat $199, $299 or $499 depending on tier.</div></details>
+        <details class="rv"><summary>Do I own everything?</summary><div class="a">You own everything: your domain, your Google profile, your phone number, and your review links are yours. If you cancel, everything keeps working and your number ports out with you.</div></details>
         <details class="rv"><summary>Where are you based, and how do I reach you?</summary><div class="a">OwnerFirst is an Ontario-based studio, online at ownerfirst.ca. Everything starts by email — hello@ownerfirst.ca — and with the free audit on this page.</div></details>
       </div>
     </div>
