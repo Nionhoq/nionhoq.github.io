@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="robots" content="noindex,nofollow" />
+<link rel="icon" href="data:," />
+<title>SecondShop Curated Marketplace - Draft Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+  :root{
+    --ink:#16283C;
+    --ink-soft:#3D4F63;
+    --bg:#F7F5F1;
+    --card:#FFFFFF;
+    --accent:#E07B24;
+    --accent-soft:#FDF0E3;
+    --line:rgba(22,40,60,.14);
+    --muted:#3D4F63;
+    --shadow:0 2px 14px rgba(22,40,60,.08), 0 1px 3px rgba(22,40,60,.06);
+    --radius:6px;
+    --green:#1E7A4C;
+    --green-bg:#E6F3EC;
+    --amber-bg:#FDF0E3;
+    --red-bg:#FBEAEA;
+    --red-text:#9B2C2C;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ink:#F7F5F1;
+      --ink-soft:rgba(247,245,241,.82);
+      --bg:#16283C;
+      --card:rgba(255,255,255,.07);
+      --line:rgba(255,255,255,.16);
+      --muted:rgba(247,245,241,.82);
+      --shadow:0 2px 14px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.3);
+      --accent-soft:rgba(224,123,36,.18);
+      --green-bg:rgba(30,122,76,.28);
+      --amber-bg:rgba(224,123,36,.18);
+      --red-bg:rgba(155,44,44,.3);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+  h1,h2,h3{font-family:'Archivo',sans-serif;line-height:1.15;margin:0;letter-spacing:0}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .mono{font-family:'IBM Plex Mono',monospace;font-size:.82rem}
+
+  /* Nav */
+  .nav{position:sticky;top:0;z-index:20;background:#16283C;color:#fff}
+  .nav-inner{max-width:1120px;margin:0 auto;padding:0 20px;height:60px;display:flex;align-items:center;gap:28px}
+  .brand{font-family:'Archivo',sans-serif;font-weight:800;font-size:1.25rem;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+  .brand span{color:var(--accent)}
+  .nav-links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+  .nav-links a{text-decoration:none;font-size:.9rem;font-weight:500;color:rgba(255,255,255,.85);padding:8px 10px;border-radius:6px;min-height:36px;display:inline-flex;align-items:center}
+  .nav-links a:hover{background:rgba(255,255,255,.1);color:#fff}
+  @media(max-width:760px){.nav-links{display:none}}
+
+  /* Hero */
+  .hero{background:#16283C;color:#fff;padding:56px 0 64px}
+  .draft-tag{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:600;font-size:.85rem;padding:7px 14px;border-radius:999px}
+  .draft-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+  .hero h1{font-size:clamp(2rem,5vw,3.3rem);font-weight:800;max-width:760px;margin:22px 0 16px}
+  .hero p.lead{font-size:1.13rem;color:rgba(247,245,241,.88);max-width:640px;margin:0 0 28px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 22px;border-radius:6px;font-weight:600;font-size:.95rem;text-decoration:none;border:0;cursor:pointer;font-family:'Inter',sans-serif}
+  .btn-accent{background:var(--accent);color:#fff}
+  .btn-accent:hover{opacity:.88}
+  .btn-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+  .btn-ghost:hover{background:rgba(255,255,255,.08)}
+  .hero-meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.22);color:rgba(247,245,241,.78);font-size:.9rem}
+  .hero-meta strong{display:block;color:#fff;font-family:'Archivo',sans-serif;font-size:1.05rem}
+
+  /* Sections */
+  section{padding:64px 0 8px}
+  .sec-head{max-width:680px;margin-bottom:28px}
+  .sec-head h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:700;margin-bottom:10px}
+  .sec-head p{color:var(--ink-soft);margin:0;font-size:1.02rem}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+  .step-num{width:36px;height:36px;border-radius:50%;background:#16283C;color:#fff;font-family:'Archivo',sans-serif;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  @media(prefers-color-scheme:dark){.step-num{background:var(--accent)}}
+  .step h3{font-size:1.05rem;margin-bottom:8px}
+  .step p{margin:0;color:var(--ink-soft);font-size:.93rem}
+
+  /* Filters */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .filter-btn{min-height:38px;padding:8px 16px;border-radius:var(--radius);border:1.5px solid var(--line);background:var(--card);color:var(--ink-soft);font-family:'Inter',sans-serif;font-weight:500;font-size:.9rem;cursor:pointer}
+  .filter-btn.active{background:#16283C;color:#fff;border-color:#16283C}
+  @media(prefers-color-scheme:dark){.filter-btn.active{background:var(--accent);border-color:var(--accent)}}
+
+  /* Lots */
+  .lots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:900px){.lots{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.lots{grid-template-columns:1fr}}
+  .lot{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+  .lot-visual{height:120px;background:#16283C;display:flex;align-items:center;justify-content:center;position:relative}
+  .lot-visual svg{width:52px;height:52px;stroke:#F7F5F1;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .sample-label{position:absolute;top:10px;left:10px;background:#fff;color:#16283C;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:4px}
+  .lot-body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .lot-body h3{font-size:1.02rem}
+  .lot-desc{color:var(--ink-soft);font-size:.9rem;margin:0}
+  .lot-data{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:.85rem;margin-top:2px}
+  .lot-data dt{color:var(--muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.03em}
+  .lot-data dd{margin:2px 0 0;font-weight:500}
+  .lot-foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .vetted-badge{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;font-size:.76rem;font-weight:600;padding:5px 10px;border-radius:999px}
+  .vetted-badge svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .enquire-btn{background:none;border:0;color:var(--accent);font-weight:600;font-size:.88rem;cursor:pointer;padding:8px 4px;font-family:'Inter',sans-serif;min-height:36px}
+  .enquire-btn:hover{opacity:.8}
+  .enquire-note{display:none;background:var(--accent-soft);border-radius:6px;padding:10px 12px;font-size:.85rem;color:var(--ink-soft);width:100%}
+  .enquire-note.show{display:block}
+  .hidden-lot{display:none}
+
+  /* Two col layout for sell + queue */
+  .split{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+  @media(max-width:900px){.split{grid-template-columns:1fr}}
+  .panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+  .panel h3{font-size:1.1rem;margin-bottom:6px}
+  .panel .sub{color:var(--ink-soft);font-size:.92rem;margin:0 0 18px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.form-grid{grid-template-columns:1fr}}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field.full{grid-column:1/-1}
+  .field label{font-size:.83rem;font-weight:600;color:var(--ink-soft)}
+  .field input,.field select,.field textarea{font-family:'Inter',sans-serif;font-size:.93rem;padding:10px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--muted);min-height:42px;width:100%}
+  .field textarea{resize:none}
+  .photo-box{border:1.5px dashed var(--line);border-radius:6px;background:var(--bg);padding:18px;text-align:center;color:var(--muted);font-size:.88rem}
+  .mock-note{background:var(--accent-soft);border-radius:6px;padding:12px 14px;font-size:.88rem;color:var(--ink-soft);margin-top:16px}
+  .mock-note strong{color:var(--ink)}
+  .btn-disabled{width:100%;margin-top:16px;background:rgba(22,40,60,.35);color:#fff;cursor:not-allowed;min-height:46px}
+  @media(prefers-color-scheme:dark){.btn-disabled{background:rgba(255,255,255,.22)}}
+
+  /* Queue */
+  .queue-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+  .queue-counts{display:flex;gap:14px;flex-wrap:wrap;font-size:.83rem;color:var(--muted);margin:10px 0 16px}
+  .queue-counts strong{color:var(--ink);font-family:'IBM Plex Mono',monospace}
+  .queue-item{padding:14px 0;border-top:1px solid var(--line)}
+  .queue-item:first-of-type{border-top:0}
+  .queue-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .queue-item h4{margin:0;font-family:'Archivo',sans-serif;font-size:.95rem}
+  .queue-meta{color:var(--muted);font-size:.83rem;margin-top:3px}
+  .status{font-size:.74rem;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+  .status-pending{background:var(--amber-bg);color:var(--ink)}
+  .status-approved{background:var(--green-bg);color:var(--green)}
+  .status-info{background:var(--red-bg);color:var(--red-text)}
+  @media(prefers-color-scheme:dark){.status-approved{color:#7FD6A6}.status-info{color:#F0A3A3}.status-pending{color:#F7F5F1}}
+  .queue-action{font-size:.83rem;color:var(--muted);margin-top:6px}
+  .queue-note{font-size:.85rem;color:var(--ink-soft);background:var(--bg);border-radius:6px;padding:12px 14px;margin-top:16px}
+
+  /* Pricing */
+  .pricing{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:700px){.pricing{grid-template-columns:1fr}}
+  .price-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+  .price-card h3{font-size:1.2rem;margin-bottom:8px}
+  .price-card .who{color:var(--ink-soft);font-size:.95rem;margin:0 0 18px}
+  .price-amount{font-family:'Archivo',sans-serif;font-size:1.5rem;font-weight:700;color:var(--muted);padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:18px}
+  .price-card ul{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:10px}
+  .price-card li{display:flex;gap:10px;font-size:.93rem;color:var(--ink-soft)}
+  .price-card li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none;margin-top:7px}
+  .pricing-note{margin-top:18px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 20px;font-size:.93rem;color:var(--ink-soft)}
+  .pricing-note strong{color:var(--ink)}
+
+  /* Footer */
+  footer{margin-top:72px;background:#16283C;color:#F7F5F1;padding:40px 0 48px}
+  footer .brand{color:#fff;font-size:1.15rem}
+  footer p{margin:10px 0 0;font-size:.92rem;max-width:620px}
+  footer .foot-line{margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.22);font-size:.85rem;color:rgba(247,245,241,.72);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">Second<span>Shop</span></a>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#how">How it works</a>
+      <a href="#lots">Sample lots</a>
+      <a href="#sell">Sell a lot</a>
+      <a href="#queue">Approval queue</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <span class="draft-tag">Draft concept for discussion</span>
+    <h1>A curated wholesale marketplace where every lot is vetted before it lists</h1>
+    <p class="lead">Buyers browse approved stock across home goods, appliances, mattresses, vacuums and furniture, and sellers deal with a team that knows the goods.</p>
+    <div class="hero-actions">
+      <a class="btn btn-accent" href="#lots">Browse sample lots</a>
+      <a class="btn btn-ghost" href="#sell">See how selling works</a>
+    </div>
+    <div class="hero-meta">
+      <div><strong>Burlington, Ontario</strong>Based in the GTA</div>
+      <div><strong>Approved stock</strong>For wholesale buyers</div>
+      <div><strong>A team that knows the goods</strong>Behind every listing</div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <!-- How it works -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>How it works</h2>
+        <p>Four steps, in order. A lot cannot skip the vetting step, and buyers never see a lot that has not passed it.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Seller submits a lot</h3>
+          <p>The seller fills in the submission form with the goods, the quantity, the location and an asking price, and adds photos.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>SecondShop vets it</h3>
+          <p>The SecondShop team checks quality, confirms the quantity, and reviews the paperwork before anything moves forward.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Approved lot goes live</h3>
+          <p>Once approved, the lot appears in the marketplace with a Vetted by SecondShop badge so buyers know it has been checked.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h3>Buyers enquire and deal</h3>
+          <p>Buyers send an enquiry on the lots they want, then work out price, pickup or delivery directly through SecondShop.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sample lots -->
+  <section id="lots">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Browse sample lots</h2>
+        <p>These six listings are examples only, made up to show how approved lots would look. They are not real stock and none of it is for sale.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter sample lots by category">
+        <button class="filter-btn active" data-filter="all">All categories</button>
+        <button class="filter-btn" data-filter="home">Home goods</button>
+        <button class="filter-btn" data-filter="appliances">Appliances</button>
+        <button class="filter-btn" data-filter="mattresses">Mattresses</button>
+        <button class="filter-btn" data-filter="vacuums">Vacuums</button>
+        <button class="filter-btn" data-filter="furniture">Furniture</button>
+      </div>
+      <div class="lots" id="lotGrid">
+
+        <article class="lot" data-cat="home">
+          <div class="lot-visual">
+            <span class="sample-label">Sample</span>
+            <svg viewBox="0 0 24 24"><path d="M4 10h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9Z"/><path d="M3 10l2.5-5h13L21 10"/><path d="M9 20v-5h6v5"/></svg>
+          </div>
+          <div class="lot-body">
+            <h3>Mixed home goods, kitchen and storage</h3>
+            <p class="lot-desc">Sample lot of small kitchen items, storage bins and household basics from an overstock clear-out.</p>
+            <dl class="lot-data">
+              <div><dt>Quantity</dt><dd class="mono">240 units</dd></div>
+              <div><dt>Condition</dt><dd>New, boxed</dd></div>
+              <div><dt>Location</dt><dd>Burlington, ON</dd></div>
+              <div><dt>Lot ref</dt><dd class="mono">SS-SAMPLE-01</dd></div>
+            </dl>
+            <div class="lot-foot">
+              <span class="vetted-badge"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>Vetted by SecondShop</span>
+              <button class="enquire-btn" type="button">Enquire</button>
+              <p class="enquire-note">Draft only. Enquiries are switched off in this concept, so nothing is sent.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="lot" data-cat="appliances">
+          <div class="lot-visual">
+            <span class="sample-label">Sample</span>
+            <svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1"/><path d="M6 8h12"/><circle cx="12" cy="14" r="3.2"/><path d="M9.5 5.5h.01M12 5.5h.01"/></svg>
+          </div>
+          <div class="lot-body">
+            <h3>Countertop appliances, mixed brands</h3>
+            <p class="lot-desc">Sample lot of coffee makers, toasters and blenders. Customer returns, tested and graded before listing.</p>
+            <dl class="lot-data">
+              <div><dt>Quantity</dt><dd class="mono">85 units</dd></div>
+              <div><dt>Condition</dt><dd>Tested, graded</dd></div>
+              <div><dt>Location</dt><dd>Hamilton, ON</dd></div>
+              <div><dt>Lot ref</dt><dd class="mono">SS-SAMPLE-02</dd></div>
+            </dl>
+            <div class="lot-foot">
+              <span class="vetted-badge"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>Vetted by SecondShop</span>
+              <button class="enquire-btn" type="button">Enquire</button>
+              <p class="enquire-note">Draft only. Enquiries are switched off in this concept, so nothing is sent.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="lot" data-cat="mattresses">
+          <div class="lot-visual">
+            <span class="sample-label">Sample</span>
+            <svg viewBox="0 0 24 24"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"/><path d="M3 18h18"/><path d="M3 21v-3M21 21v-3"/><path d="M6 10V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg>
+          </div>
+          <div class="lot-body">
+            <h3>Mattresses, twin and double</h3>
+            <p class="lot-desc">Sample lot of new mattresses still in factory wrap, from a retailer that closed a warehouse location.</p>
+            <dl class="lot-data">
+              <div><dt>Quantity</dt><dd class="mono">60 units</dd></div>
+              <div><dt>Condition</dt><dd>New, wrapped</dd></div>
+              <div><dt>Location</dt><dd>Burlington, ON</dd></div>
+              <div><dt>Lot ref</dt><dd class="mono">SS-SAMPLE-03</dd></div>
+            </dl>
+            <div class="lot-foot">
+              <span class="vetted-badge"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>Vetted by SecondShop</span>
+              <button class="enquire-btn" type="button">Enquire</button>
+              <p class="enquire-note">Draft only. Enquiries are switched off in this concept, so nothing is sent.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="lot" data-cat="vacuums">
+          <div class="lot-visual">
+            <span class="sample-label">Sample</span>
+            <svg viewBox="0 0 24 24"><path d="M10 3v9"/><path d="M10 12l-3 7a2 2 0 0 0 2 3h6a2 2 0 0 0 2-2l-1-5"/><path d="M7 21h10"/><circle cx="10" cy="3" r="1"/></svg>
+          </div>
+          <div class="lot-body">
+            <h3>Vacuums, upright and stick models</h3>
+            <p class="lot-desc">Sample lot of upright and cordless stick vacuums. Shelf pulls and open-box units, checked one by one.</p>
+            <dl class="lot-data">
+              <div><dt>Quantity</dt><dd class="mono">120 units</dd></div>
+              <div><dt>Condition</dt><dd>Open box, checked</dd></div>
+              <div><dt>Location</dt><dd>Oakville, ON</dd></div>
+              <div><dt>Lot ref</dt><dd class="mono">SS-SAMPLE-04</dd></div>
+            </dl>
+            <div class="lot-foot">
+              <span class="vetted-badge"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>Vetted by SecondShop</span>
+              <button class="enquire-btn" type="button">Enquire</button>
+              <p class="enquire-note">Draft only. Enquiries are switched off in this concept, so nothing is sent.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="lot" data-cat="furniture">
+          <div class="lot-visual">
+            <span class="sample-label">Sample</span>
+            <svg viewBox="0 0 24 24"><path d="M5 11V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4"/><path d="M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3Z"/><path d="M5 20v1M19 20v1"/></svg>
+          </div>
+          <div class="lot-body">
+            <h3>Overstock furniture, flat-pack and assembled</h3>
+            <p class="lot-desc">Sample lot of shelving, side tables and seating from a seasonal overstock buy. Sold as one lot only.</p>
+            <dl class="lot-data">
+              <div><dt>Quantity</dt><dd class="mono">45 units</dd></div>
+              <div><dt>Condition</dt><dd>New, mixed</dd></div>
+              <div><dt>Location</dt><dd>Mississauga, ON</dd></div>
+              <div><dt>Lot ref</dt><dd class="mono">SS-SAMPLE-05</dd></div>
+            </dl>
+            <div class="lot-foot">
+              <span class="vetted-badge"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>Vetted by SecondShop</span>
+              <button class="enquire-btn" type="button">Enquire</button>
+              <p class="enquire-note">Draft only. Enquiries are switched off in this concept, so nothing is sent.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="lot" data-cat="home">
+          <div class="lot-visual">
+            <span class="sample-label">Sample</span>
+            <svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4V8Z"/><path d="M4 8l8 4 8-4"/><path d="M12 12v8"/></svg>
+          </div>
+          <div class="lot-body">
+            <h3>Home textiles and seasonal decor</h3>
+            <p class="lot-desc">Sample lot of bedding sets, towels and seasonal decor. End-of-season stock from a home goods chain.</p>
+            <dl class="lot-data">
+              <div><dt>Quantity</dt><dd class="mono">300 units</dd></div>
+              <div><dt>Condition</dt><dd>New, boxed</dd></div>
+              <div><dt>Location</dt><dd>Burlington, ON</dd></div>
+              <div><dt>Lot ref</dt><dd class="mono">SS-SAMPLE-06</dd></div>
+            </dl>
+            <div class="lot-foot">
+              <span class="vetted-badge"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>Vetted by SecondShop</span>
+              <button class="enquire-btn" type="button">Enquire</button>
+              <p class="enquire-note">Draft only. Enquiries are switched off in this concept, so nothing is sent.</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Sell + Queue -->
+  <section id="sell">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Sell with SecondShop</h2>
+        <p>Sellers send in the details once through the submission form below.</p>
+      </div>
+      <div class="split">
+        <div class="panel" aria-label="Seller submission form mock">
+          <h3>Seller submission form</h3>
+          <p class="sub">This is a visual mock of the form. It does not send or save anything.</p>
+          <form id="mockForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="f-biz">Business name</label>
+                <input id="f-biz" type="text" placeholder="e.g. Example Trading Co." disabled>
+              </div>
+              <div class="field">
+                <label for="f-contact">Contact name and email</label>
+                <input id="f-contact" type="text" placeholder="Name and email" disabled>
+              </div>
+              <div class="field">
+                <label for="f-cat">Category</label>
+                <select id="f-cat" disabled>
+                  <option>Home goods</option>
+                  <option>Appliances</option>
+                  <option>Mattresses</option>
+                  <option>Vacuums</option>
+                  <option>Furniture</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-qty">Quantity</label>
+                <input id="f-qty" type="text" placeholder="e.g. 120 units" disabled>
+              </div>
+              <div class="field">
+                <label for="f-loc">Location of goods</label>
+                <input id="f-loc" type="text" placeholder="City, Ontario" disabled>
+              </div>
+              <div class="field">
+                <label for="f-price">Asking price for the lot</label>
+                <input id="f-price" type="text" placeholder="Whole lot, CAD" disabled>
+              </div>
+              <div class="field full">
+                <label>Photos of the goods</label>
+                <div class="photo-box">Photos would be uploaded here in the live version</div>
+              </div>
+              <div class="field full">
+                <label for="f-notes">Notes</label>
+                <textarea id="f-notes" rows="3" placeholder="Condition, paperwork, pickup details, anything buyers should know" disabled></textarea>
+              </div>
+            </div>
+            <div class="mock-note"><strong>How submissions are handled:</strong> submissions appear in the approval queue below. Nothing auto-publishes.</div>
+            <button class="btn btn-disabled" type="submit" disabled>Submit for review (mock, disabled)</button>
+          </form>
+        </div>
+
+        <div class="panel" id="queue" aria-label="Approval queue mock">
+          <div class="queue-head">
+            <h3>Approval queue</h3>
+          </div>
+          <p class="sub">What SecondShop sees on its side. Example entries only, with the three states a submission can sit in.</p>
+          <div class="queue-counts">
+            <span>Pending <strong>2</strong></span>
+            <span>Approved <strong>2</strong></span>
+            <span>Needs info <strong>1</strong></span>
+          </div>
+
+          <div class="queue-item">
+            <div class="queue-top">
+              <h4>Example Appliance Outlet</h4>
+              <span class="status status-pending">Pending review</span>
+            </div>
+            <p class="queue-meta">Countertop appliances · <span class="mono">85 units</span> · Hamilton, ON · Submitted today</p>
+            <p class="queue-action">Next step: quality check and count confirmation</p>
+          </div>
+
+          <div class="queue-item">
+            <div class="queue-top">
+              <h4>Example Home Goods Seller</h4>
+              <span class="status status-approved">Approved</span>
+            </div>
+            <p class="queue-meta">Home goods · <span class="mono">240 units</span> · Burlington, ON · Approved yesterday</p>
+            <p class="queue-action">Now live in the marketplace with the vetted badge</p>
+          </div>
+
+          <div class="queue-item">
+            <div class="queue-top">
+              <h4>Example Furniture Clearance</h4>
+              <span class="status status-info">Needs info</span>
+            </div>
+            <p class="queue-meta">Furniture · <span class="mono">45 units</span> · Mississauga, ON · Submitted 2 days ago</p>
+            <p class="queue-action">Waiting on the seller for clearer photos and a full count</p>
+          </div>
+
+          <div class="queue-item">
+            <div class="queue-top">
+              <h4>Example Mattress Warehouse</h4>
+              <span class="status status-pending">Pending review</span>
+            </div>
+            <p class="queue-meta">Mattresses · <span class="mono">60 units</span> · Burlington, ON · Submitted 2 days ago</p>
+            <p class="queue-action">Next step: paperwork review</p>
+          </div>
+
+          <div class="queue-item">
+            <div class="queue-top">
+              <h4>Example Vacuum Distributor</h4>
+              <span class="status status-approved">Approved</span>
+            </div>
+            <p class="queue-meta">Vacuums · <span class="mono">120 units</span> · Oakville, ON · Approved 3 days ago</p>
+            <p class="queue-action">Now live in the marketplace with the vetted badge</p>
+          </div>
+
+          <div class="queue-note">Only SecondShop can move a submission to Approved. Sellers get a note when their lot needs more information.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Two ways sellers could pay</h2>
+        <p>Both models are laid out here so SecondShop can compare them. Every bullet under each model is an example of how that model could work, not a set term, and the final pricing is SecondShop's choice.</p>
+      </div>
+      <div class="pricing">
+        <div class="price-card">
+          <h3>Subscription</h3>
+          <p class="who">Sellers pay a monthly fee and list ongoing lots while the subscription is active. Suits sellers with a steady flow of stock.</p>
+          <div class="price-amount">Price to be set by SecondShop</div>
+          <ul>
+            <li>List new lots each month while subscribed</li>
+            <li>Seller support from the SecondShop team while subscribed</li>
+            <li>One monthly payment instead of paying per lot</li>
+            <li>Cancel at the end of a billing month</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <h3>One-time listing fee</h3>
+          <p class="who">Sellers pay once per lot, and only when the lot is approved. Suits sellers with occasional stock to move.</p>
+          <div class="price-amount">Price to be set by SecondShop</div>
+          <ul>
+            <li>Pay a single fee for each approved lot</li>
+            <li>No fee charged if a lot is not approved</li>
+            <li>No monthly commitment between lots</li>
+            <li>Lot stays listed until it sells or is withdrawn</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pricing-note"><strong>The final model is SecondShop's choice.</strong> SecondShop could pick one model, offer both side by side, or set different terms. No prices are shown in this draft because none have been decided yet.</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand">Second<span style="color:var(--accent)">Shop</span></span>
+    <p>Draft concept prepared for SecondShop. Not a live service.</p>
+    <p>The listings, form and queue on this page are examples built to show how the platform would work. The platform is built and run by a technical partner.</p>
+    <div class="foot-line">
+      <span>SecondShop, Burlington, Ontario</span>
+      <span>Internal review draft</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Category filter for sample lots
+  var filterBtns = document.querySelectorAll('.filter-btn');
+  var lots = document.querySelectorAll('.lot');
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filterBtns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      var f = btn.getAttribute('data-filter');
+      lots.forEach(function(lot){
+        if(f === 'all' || lot.getAttribute('data-cat') === f){
+          lot.classList.remove('hidden-lot');
+        } else {
+          lot.classList.add('hidden-lot');
+        }
+      });
+    });
+  });
+
+  // Enquire buttons: draft notice only, nothing is sent
+  document.querySelectorAll('.enquire-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var note = btn.parentElement.querySelector('.enquire-note');
+      if(note){ note.classList.toggle('show'); }
+      btn.textContent = note && note.classList.contains('show') ? 'Close' : 'Enquire';
+    });
+  });
+
+  // Mock form safety net: never submit anywhere
+  var form = document.getElementById('mockForm');
+  if(form){ form.addEventListener('submit', function(e){ e.preventDefault(); }); }
+</script>
+</body>
+</html>
