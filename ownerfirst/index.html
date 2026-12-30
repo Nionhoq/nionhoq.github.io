@@ -708,7 +708,7 @@
             </div>
           </div>
           <div>
-            <form class="audit-form" id="auditForm" method="post" action="https://formsubmit.co/93189b0f1963eaf254411c6e7ef2ea66">
+            <form class="audit-form" id="auditForm" method="post" action="https://formsubmit.co/93189b0f1963eaf254411c6e7ef2ea66" referrerpolicy="origin">
               <div><label for="fName">Your name<input id="fName" name="name" type="text" autocomplete="name" maxlength="100" placeholder="The owner — that's who we write to" required /></label></div>
               <div><label for="fEmail">Your email<input id="fEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="Where your one-page report goes" required /></label></div>
               <div><label for="fPhone">Your phone <span style="font-weight:500;color:#a39a8b">(optional)</span><input id="fPhone" name="phone" type="tel" autocomplete="tel" maxlength="25" placeholder="Only if you'd rather we call" /></label></div>
@@ -936,7 +936,7 @@
       err.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"center"});
     }
     if(window.fetch){
-      fetch(FORM_ENDPOINT, { method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body: JSON.stringify(data) })
+      fetch(FORM_ENDPOINT, { method:"POST", referrerPolicy:"origin", headers:{"Content-Type":"application/json","Accept":"application/json"}, body: JSON.stringify(data) })
         .then(function(r){ return r.json(); })
         .then(function(j){ if(j && (j.success===true || j.success==="true")){ showDone(); } else { showError(); } })
         .catch(showError);
